@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amarowicz Padel Training — trener padla, Warszawa</title>
+<meta name="description" content="Trener padla w Warszawie. Urodzony w USA, 12 lat we Francji, top 3% graczy we Francji. Treningi po polsku, francusku i angielsku. Zarezerwuj trening.">
+<meta name="theme-color" content="#15130F">
+<meta property="og:title" content="Amarowicz Padel Training — trener padla, Warszawa">
+<meta property="og:description" content="Od kortów Paryża do Warszawy. Treningi padla po polsku, po francusku i po angielsku.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&f[]=general-sans@400,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<script>
+/* Flaga ruchu przed pierwszym malowaniem — szanujemy prefers-reduced-motion */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('motion-ok');
+}
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mateusz Amarowicz","jobTitle":"Trener padla","email":"mailto:amarowiczmateusz1@gmail.com","telephone":"+33782143111","address":{"@type":"PostalAddress","addressLocality":"Warszawa","addressCountry":"PL"},"knowsLanguage":["pl","fr","en"],"sameAs":["https://www.instagram.com/mateusz.amarowicz"]}
+</script>
+
+<style>
+/* ============ tokeny ============ */
+:root{
+  --ivory:   #F1ECE2;
+  --ivory-2: #E8E1D2;
+  --noir:    #15130F;
+  --noir-2:  #1C1915;
+  --green:   #22332A;
+  --brass:   #A07C46;
+  --brass-d: #7E6132;
+  --mute-l:  #6E6557;  /* tekst pomocniczy na jasnym */
+  --mute-d:  #A59C8B;  /* tekst pomocniczy na ciemnym */
+  --serif: "Gambarino", "Times New Roman", serif;
+  --sans:  "General Sans", system-ui, sans-serif;
+  --mono:  "Space Mono", ui-monospace, monospace;
+  --pad-x: clamp(1.25rem, 5vw, 5rem);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+/* ============ baza ============ */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-padding-top:6rem; }
+body{
+  background:var(--ivory);
+  color:var(--noir);
+  font-family:var(--sans);
+  font-size:1.0625rem;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+::selection{ background:var(--brass); color:var(--ivory); }
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; }
+:focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
+.skip-link{
+  position:fixed; top:.75rem; left:.75rem; z-index:300;
+  background:var(--noir); color:var(--ivory);
+  padding:.6rem 1rem; font-weight:500; text-decoration:none;
+  transform:translateY(-300%);
+}
+.skip-link:focus-visible{ transform:none; }
+
+.mono{ font-family:var(--mono); font-size:.76rem; letter-spacing:.07em; }
+.container{ max-width:78rem; margin-inline:auto; padding-inline:var(--pad-x); }
+
+h1,h2,h3,.serif{ font-family:var(--serif); font-weight:400; letter-spacing:-.01em; }
+
+/* ============ preloader ============ */
+.preloader{
+  position:fixed; inset:0; z-index:250;
+  background:var(--noir); color:var(--ivory);
+  display:flex; align-items:flex-end; justify-content:space-between;
+  padding:clamp(1.5rem,4vw,3rem);
+}
+html:not(.motion-ok) .preloader{ display:none; }
+.preloader .pre-name{ font-family:var(--serif); font-size:clamp(1.6rem,4vw,2.6rem); line-height:1.1; }
+.preloader .pre-name em{ font-style:italic; color:var(--brass); }
+.preloader .pre-count{ font-family:var(--mono); font-size:clamp(2.5rem,8vw,5rem); line-height:1; color:var(--mute-d); }
+
+/* ============ nagłówek ============ */
+.site-header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.4rem var(--pad-x);
+  mix-blend-mode:difference; color:#EFEAE0;
+}
+.brand{ text-decoration:none; font-family:var(--serif); font-size:1.25rem; }
+.brand sup{ font-family:var(--mono); font-size:.6rem; letter-spacing:.1em; margin-left:.4rem; vertical-align:super; }
+.site-nav{ display:flex; align-items:baseline; gap:2rem; }
+.site-nav .lang{ color:#EFEAE0; opacity:.65; }
+.nav-cta{ text-decoration:none; font-weight:500; font-size:.95rem; }
+@media (max-width:36rem){ .site-nav .lang{ display:none; } }
+
+/* podkreślenia linków */
+.u-link{ position:relative; text-decoration:none; }
+.u-link::after{
+  content:""; position:absolute; left:0; right:0; bottom:-3px; height:1px;
+  background:currentColor; transform:scaleX(0); transform-origin:right;
+  transition:transform .4s var(--ease);
+}
+.u-link:hover::after, .u-link:focus-visible::after{ transform:scaleX(1); transform-origin:left; }
+.u-line{ position:relative; text-decoration:none; }
+.u-line::after{
+  content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px;
+  background:currentColor; transform-origin:left; transition:transform .4s var(--ease);
+}
+.u-line:hover::after{ transform:scaleX(.4); }
+
+/* ============ przyciski ============ */
+.btn{
+  display:inline-flex; align-items:center; gap:.7rem;
+  font-family:var(--sans); font-weight:500; font-size:.98rem;
+  padding:1.05rem 2.1rem; text-decoration:none; cursor:pointer;
+  border:1px solid var(--noir); background:var(--noir); color:var(--ivory);
+  white-space:nowrap; transition:background .35s ease, color .35s ease, border-color .35s ease;
+  will-change:transform;
+}
+.btn:hover{ background:var(--brass); border-color:var(--brass); color:var(--ivory); }
+.btn .arr{ transition:transform .35s var(--ease); }
+.btn:hover .arr{ transform:translateX(5px); }
+.btn-light{ background:var(--ivory); border-color:var(--ivory); color:var(--noir); }
+.btn-light:hover{ background:var(--brass); border-color:var(--brass); color:var(--ivory); }
+.btn-ghost{ background:transparent; color:var(--ivory); border-color:rgba(241,236,226,.35); }
+.btn-ghost:hover{ background:transparent; border-color:var(--ivory); color:var(--ivory); }
+
+/* ============ hero ============ */
+.hero{
+  position:relative; min-height:100svh; display:flex; flex-direction:column;
+  justify-content:flex-end; color:var(--ivory); overflow:clip;
+}
+.hero-bg{ position:absolute; inset:0; z-index:0; overflow:hidden; }
+.hero-bg img{
+  width:100%; height:100%; object-fit:cover;
+  transform-origin:center;
+}
+.hero-bg::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(21,19,15,.42) 0%, rgba(21,19,15,.18) 45%, rgba(21,19,15,.78) 100%);
+}
+.motion-ok .hero-bg img{ transform:scale(1.14); transition:transform 2.4s var(--ease) .2s; }
+.motion-ok.is-loaded .hero-bg img{ transform:scale(1); }
+
+.hero-content{
+  position:relative; z-index:2; width:100%;
+  padding:0 var(--pad-x) clamp(2rem,5vh,4rem);
+  max-width:78rem; margin-inline:auto;
+}
+.hero-kicker{ display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; margin-bottom:1.4rem; color:rgba(241,236,226,.85); }
+.hero-title{
+  font-size:clamp(3.4rem, 13.5vw, 10.5rem);
+  line-height:.92; margin-left:-.04em; margin-bottom:1.6rem;
+}
+.hero-title em{ font-style:italic; }
+.hero-lead{
+  font-size:clamp(1.05rem, 1.8vw, 1.3rem); line-height:1.55;
+  max-width:46ch; color:rgba(241,236,226,.92); margin-bottom:2.2rem;
+}
+.hero-ctas{ display:flex; flex-wrap:wrap; gap:.9rem; }
+
+/* maski linii tytułu */
+.motion-ok .hero-title .line{ display:block; overflow:hidden; }
+.motion-ok .hero-title .line-in{ display:block; transform:translateY(110%); transition:transform 1.05s var(--ease); }
+.motion-ok.is-loaded .hero-title .line:nth-child(1) .line-in{ transform:none; transition-delay:.12s; }
+.motion-ok.is-loaded .hero-title .line:nth-child(2) .line-in{ transform:none; transition-delay:.24s; }
+.motion-ok .intro-fade{ opacity:0; transform:translateY(24px); transition:opacity .9s ease, transform .9s var(--ease); }
+.motion-ok.is-loaded .intro-fade{ opacity:1; transform:none; }
+.motion-ok.is-loaded .hero-kicker{ transition-delay:.34s; }
+.motion-ok.is-loaded .hero-lead{ transition-delay:.48s; }
+.motion-ok.is-loaded .hero-ctas{ transition-delay:.6s; }
+
+/* marquee */
+.marquee{
+  position:relative; z-index:2; overflow:hidden;
+  border-top:1px solid rgba(241,236,226,.25);
+  padding-block:1rem;
+}
+.marquee-track{ display:flex; width:max-content; }
+.motion-ok .marquee-track{ animation:marquee 26s linear infinite; }
+@keyframes marquee{ to{ transform:translateX(-50%); } }
+.marquee-seq{ display:flex; align-items:baseline; gap:2.5rem; padding-right:2.5rem; white-space:nowrap; }
+.marquee-seq .word{ font-family:var(--serif); font-size:1.3rem; }
+.marquee-seq .dot{ color:var(--brass); }
+.marquee-seq .tag{ font-family:var(--mono); font-size:.76rem; letter-spacing:.07em; opacity:.75; }
+
+/* ============ sekcje ============ */
+.section{ padding-block:clamp(5.5rem, 12vw, 10rem); position:relative; }
+.section-noir{ background:var(--noir); color:var(--ivory); }
+.section-green{ background:var(--green); color:var(--ivory); }
+.section-ivory2{ background:var(--ivory-2); }
+.section-head{ margin-bottom:clamp(3rem,6vw,5rem); }
+.kicker{ display:block; color:var(--brass); margin-bottom:1.2rem; }
+.section-noir .kicker, .section-green .kicker{ color:var(--brass); filter:brightness(1.35); }
+h2{ font-size:clamp(2.6rem, 6.5vw, 5rem); line-height:1.02; max-width:18ch; }
+h2 em{ font-style:italic; color:var(--brass); }
+.section-head p{ color:var(--mute-l); margin-top:1.4rem; max-width:52ch; }
+.section-noir .section-head p, .section-green .section-head p{ color:var(--mute-d); }
+.note{
+  display:inline-block; margin-top:1.2rem; padding:.35rem .8rem;
+  border:1px dashed var(--brass); color:var(--brass-d);
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.05em;
+}
+.section-noir .note, .section-green .note{ color:var(--brass); filter:brightness(1.25); }
+
+/* reveale */
+.motion-ok [data-reveal]{
+  opacity:0; transform:translateY(30px);
+  transition:opacity .9s ease, transform .9s var(--ease);
+  transition-delay:var(--d, 0s);
+}
+.motion-ok [data-reveal].is-in{ opacity:1; transform:none; }
+.motion-ok .img-reveal{
+  opacity:1; transform:none;
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path 1.2s var(--ease); transition-delay:var(--d, 0s);
+}
+.motion-ok .img-reveal.is-in{ clip-path:inset(0 0 0 0); }
+
+/* zdjęcia z parallaksą */
+.ph{ position:relative; overflow:hidden; }
+.ph img{ width:100%; height:115%; object-fit:cover; position:relative; top:-7.5%; will-change:transform; }
+html:not(.motion-ok) .ph img{ height:100%; top:0; }
+.ph figcaption{
+  position:absolute; left:1rem; bottom:1rem; z-index:2;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.07em;
+  color:var(--ivory); background:rgba(21,19,15,.55); padding:.35rem .7rem;
+}
+
+/* ============ historia ============ */
+.story-grid{ display:grid; gap:clamp(3rem,6vw,6rem); grid-template-columns:1fr; align-items:start; }
+@media (min-width:62rem){ .story-grid{ grid-template-columns:5fr 6fr; } }
+.story-photo{ position:sticky; top:6rem; }
+@media (max-width:61.99rem){ .story-photo{ position:static; max-width:30rem; } }
+.story-photo .ph{ aspect-ratio:4/5; }
+.chapters{ list-style:none; }
+.chapter{
+  border-top:1px solid rgba(21,19,15,.15);
+  padding:clamp(1.8rem,3vw,2.6rem) 0;
+  display:grid; grid-template-columns:auto 1fr; gap:1rem clamp(1.4rem,3vw,2.6rem); align-items:baseline;
+}
+.chapters li:last-child .chapter{ border-bottom:1px solid rgba(21,19,15,.15); }
+.chapter .idx{ color:var(--brass-d); }
+.chapter h3{ font-size:clamp(1.9rem,3.6vw,2.9rem); line-height:1.05; margin-bottom:.6rem; }
+.chapter p{ color:var(--mute-l); max-width:52ch; }
+.chapter .where{ font-family:var(--mono); font-size:.74rem; letter-spacing:.07em; color:var(--brass-d); display:block; margin-bottom:.5rem; }
+
+/* ============ pas statystyk ============ */
+.stats-band{ padding-block:clamp(3.5rem,7vw,5.5rem); }
+.stats-row{ display:grid; gap:2.5rem 1.5rem; grid-template-columns:repeat(2,1fr); }
+@media (min-width:48rem){ .stats-row{ grid-template-columns:repeat(4,1fr); } }
+.stat .big{ font-family:var(--serif); font-size:clamp(2.6rem,6vw,4.4rem); line-height:1; display:block; margin-bottom:.6rem; }
+.stat .big em{ font-style:italic; color:var(--brass); filter:brightness(1.3); }
+.stat .lbl{ color:var(--mute-d); font-size:.92rem; max-width:18ch; display:block; }
+
+/* ============ oferta ============ */
+.offer-list{ list-style:none; position:relative; }
+.offer-row{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:baseline;
+  gap:1rem clamp(1.5rem,4vw,3rem);
+  padding:clamp(1.7rem,3vw,2.5rem) 0;
+  border-top:1px solid rgba(241,236,226,.16);
+  text-decoration:none; color:inherit; position:relative;
+  transition:padding-left .45s var(--ease);
+}
+.offer-list li:last-child .offer-row{ border-bottom:1px solid rgba(241,236,226,.16); }
+.offer-row .idx{ color:var(--brass); filter:brightness(1.3); }
+.offer-row h3{ font-size:clamp(1.8rem,4vw,3.2rem); line-height:1.05; transition:color .35s ease; }
+.offer-row p{ color:var(--mute-d); max-width:46ch; margin-top:.5rem; font-size:.97rem; }
+.offer-row .meta{ font-family:var(--mono); font-size:.74rem; letter-spacing:.07em; color:var(--mute-d); text-align:right; }
+.offer-row .meta .arr{ display:block; font-size:1.5rem; color:var(--ivory); margin-top:.5rem; transition:transform .4s var(--ease); }
+@media (hover:hover){
+  .offer-row:hover{ padding-left:1.2rem; }
+  .offer-row:hover h3{ color:var(--brass); filter:brightness(1.25); }
+  .offer-row:hover .meta .arr{ transform:translateX(6px); }
+}
+@media (max-width:40rem){ .offer-row{ grid-template-columns:auto 1fr; } .offer-row .meta{ grid-column:2; text-align:left; } .offer-row .meta .arr{ display:none; } }
+
+/* pływający podgląd zdjęcia */
+.offer-preview{
+  position:fixed; top:0; left:0; z-index:90; pointer-events:none;
+  width:17rem; aspect-ratio:4/3; overflow:hidden;
+  opacity:0; transform:scale(.85);
+}
+.offer-preview img{ width:100%; height:100%; object-fit:cover; }
+@media (hover:none), (max-width:62rem){ .offer-preview{ display:none; } }
+html:not(.motion-ok) .offer-preview{ display:none; }
+
+/* ============ dlaczego ja ============ */
+.why-grid{ display:grid; gap:2.5rem clamp(2rem,4vw,4rem); grid-template-columns:1fr; }
+@media (min-width:48rem){ .why-grid{ grid-template-columns:repeat(3,1fr); } }
+.why-col .idx{ display:block; color:var(--brass-d); margin-bottom:1.4rem; }
+.why-col h3{ font-size:1.7rem; margin-bottom:.7rem; }
+.why-col p{ color:var(--mute-l); font-size:.97rem; }
+
+/* ============ galeria ============ */
+.gallery{ display:grid; gap:1rem; grid-template-columns:1fr; }
+@media (min-width:48rem){ .gallery{ grid-template-columns:1.2fr .8fr 1fr; } }
+.gallery .ph{ aspect-ratio:4/5; }
+.gallery .ph:nth-child(2){ aspect-ratio:3/4; margin-top:clamp(0rem,6vw,4rem); }
+.gallery .ph:nth-child(3){ aspect-ratio:4/5; margin-top:clamp(0rem,3vw,2rem); }
+
+/* ============ opinie ============ */
+.quotes{ list-style:none; display:grid; gap:clamp(2rem,4vw,3rem); grid-template-columns:1fr; }
+@media (min-width:54rem){ .quotes{ grid-template-columns:repeat(3,1fr); } }
+.quote blockquote{
+  font-family:var(--serif); font-size:clamp(1.25rem,2vw,1.5rem); line-height:1.4;
+  margin-bottom:1.4rem;
+}
+.quote blockquote::before{ content:"„"; color:var(--brass-d); }
+.quote figcaption{ font-family:var(--mono); font-size:.74rem; letter-spacing:.07em; color:var(--mute-l); }
+
+/* ============ rezerwacja ============ */
+.booking{ position:relative; overflow:clip; }
+.booking-bg{ position:absolute; inset:0; z-index:0; }
+.booking-bg img{ width:100%; height:100%; object-fit:cover; opacity:.16; }
+.booking .container{ position:relative; z-index:2; }
+.booking-grid{ display:grid; gap:clamp(3rem,6vw,6rem); grid-template-columns:1fr; }
+@media (min-width:62rem){ .booking-grid{ grid-template-columns:6fr 5fr; } }
+.contact-list{ list-style:none; margin-top:2.5rem; }
+.contact-list li{ border-top:1px solid rgba(241,236,226,.16); padding:1.3rem 0; display:flex; flex-wrap:wrap; gap:.3rem 1.6rem; align-items:baseline; }
+.contact-list .lbl{ font-family:var(--mono); font-size:.74rem; letter-spacing:.07em; color:var(--mute-d); min-width:6.5rem; }
+.contact-list a{ font-family:var(--serif); font-size:clamp(1.15rem,2.4vw,1.6rem); }
+.contact-loc{ color:var(--mute-d); margin-top:1.6rem; max-width:46ch; font-size:.95rem; }
+
+.form{ display:grid; gap:1.7rem; }
+.field label{ display:block; font-family:var(--mono); font-size:.72rem; letter-spacing:.07em; color:var(--mute-d); margin-bottom:.3rem; }
+.field input, .field select, .field textarea{
+  width:100%; background:transparent; color:var(--ivory);
+  border:0; border-bottom:1px solid rgba(241,236,226,.3); border-radius:0;
+  padding:.7rem 0; font:inherit; font-size:1.05rem;
+  transition:border-color .3s ease;
+}
+.field textarea{ min-height:6.5rem; resize:vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible{
+  outline:none; border-color:var(--brass);
+}
+.field select{ appearance:none; }
+.field option{ color:var(--noir); }
+.form-row{ display:grid; gap:1.7rem; grid-template-columns:1fr; }
+@media (min-width:36rem){ .form-row{ grid-template-columns:1fr 1fr; } }
+.form .btn{ justify-self:start; margin-top:.5rem; }
+.form-hint{ color:var(--mute-d); font-size:.85rem; }
+
+/* ============ stopka ============ */
+.site-footer{ background:var(--ivory); padding:2.4rem var(--pad-x); }
+.footer-inner{
+  max-width:78rem; margin-inline:auto;
+  display:flex; flex-wrap:wrap; gap:1rem 2.5rem; align-items:center; justify-content:space-between;
+  color:var(--mute-l); font-size:.9rem;
+}
+.footer-inner .name{ font-family:var(--serif); color:var(--noir); font-size:1.05rem; }
+.to-top{ display:inline-flex; gap:.5rem; color:var(--noir); text-decoration:none; }
+.to-top .arr{ transition:transform .3s var(--ease); }
+.to-top:hover .arr{ transform:translateY(-4px); }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Przejdź do treści</a>
+
+<div class="preloader" aria-hidden="true">
+  <span class="pre-name">Amarowicz <em>padel training</em></span>
+  <span class="pre-count">00</span>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#start">Amarowicz<sup>padel training</sup></a>
+  <nav class="site-nav" aria-label="Nawigacja">
+    <span class="lang mono">polski · français · english</span>
+    <a class="nav-cta u-link" href="#rezerwacja">zarezerwuj trening</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ hero ============ -->
+  <section class="hero" id="start" aria-label="Wstęp">
+    <figure class="hero-bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1709587824751-dd30420f5cf3?w=2000&q=80&auto=format&fit=crop" alt="" fetchpriority="high">
+    </figure>
+    <div class="hero-content">
+      <p class="hero-kicker mono intro-fade">
+        <span>trener padla — warszawa</span><span aria-hidden="true">·</span>
+        <span>polski · français · english</span>
+      </p>
+      <h1 class="hero-title">
+        <span class="line"><span class="line-in">Amarowicz</span></span>
+        <span class="line"><span class="line-in"><em>padel training</em></span></span>
+      </h1>
+      <p class="hero-lead intro-fade">Jestem Mateusz — od kortów Paryża do Warszawy. Nauczę cię grać w padla po polsku, po francusku albo po angielsku. Sam wciąż gram, więc uczę tego, co naprawdę działa.</p>
+      <div class="hero-ctas intro-fade">
+        <a class="btn btn-light magnetic" href="#rezerwacja">Zarezerwuj trening <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#historia">Moja historia</a>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-seq">
+          <span class="word">padel</span><span class="dot">●</span>
+          <span class="tag">warszawa</span><span class="dot">●</span>
+          <span class="word"><em>zarezerwuj trening</em></span><span class="dot">●</span>
+          <span class="tag">polski · français · english</span><span class="dot">●</span>
+          <span class="word">top 3% graczy we Francji</span><span class="dot">●</span>
+          <span class="tag">technika · taktyka · frajda</span><span class="dot">●</span>
+        </div>
+        <div class="marquee-seq">
+          <span class="word">padel</span><span class="dot">●</span>
+          <span class="tag">warszawa</span><span class="dot">●</span>
+          <span class="word"><em>zarezerwuj trening</em></span><span class="dot">●</span>
+          <span class="tag">polski · français · english</span><span class="dot">●</span>
+          <span class="word">top 3% graczy we Francji</span><span class="dot">●</span>
+          <span class="tag">technika · taktyka · frajda</span><span class="dot">●</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ historia ============ -->
+  <section class="section" id="historia" aria-labelledby="h-historia">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="kicker mono">01 — moja historia</span>
+        <h2 id="h-historia">Trzy kraje, trzy języki, <em>jeden kort</em></h2>
+      </div>
+      <div class="story-grid">
+        <div class="story-photo">
+          <figure class="ph img-reveal" data-reveal data-parallax>
+            <img src="https://images.unsplash.com/photo-1646651105426-e8c8ee9badde?w=1200&q=80&auto=format&fit=crop" alt="Zawodnik padla sięgający po piłkę nad głową" loading="lazy">
+            <figcaption>lewa strona — strona, która kończy punkty</figcaption>
+          </figure>
+        </div>
+        <ol class="chapters">
+          <li data-reveal><div class="chapter">
+            <span class="idx mono">01</span>
+            <div>
+              <span class="where">stany zjednoczone</span>
+              <h3>Urodzony w USA</h3>
+              <p>Tu się urodziłem i stąd mam angielski jak z domu — bo z domu. Sport był u nas zawsze: cokolwiek dało się odbić, odbijałem.</p>
+            </div>
+          </div></li>
+          <li data-reveal><div class="chapter">
+            <span class="idx mono">02</span>
+            <div>
+              <span class="where">francja — 12 lat</span>
+              <h3>Dorastałem we Francji</h3>
+              <p>Dwanaście lat życia. Tam dorastałem, tam nauczyłem się francuskiego i tam pierwszy raz wszedłem na kort padlowy. Wystarczyła jedna wymiana.</p>
+            </div>
+          </div></li>
+          <li data-reveal><div class="chapter">
+            <span class="idx mono">03</span>
+            <div>
+              <span class="where">paryż — gra zawodowa</span>
+              <h3>Top 3% graczy we Francji</h3>
+              <p>Trzy lata na poziomie zawodowym. Turnieje, sparingi, setki godzin treningu. Gram na lewej stronie — tej, która wymaga zimnej głowy i kończy akcje.</p>
+            </div>
+          </div></li>
+          <li data-reveal><div class="chapter">
+            <span class="idx mono">04</span>
+            <div>
+              <span class="where">warszawa — dziś</span>
+              <h3>Trenuję graczy w Warszawie</h3>
+              <p>W całym mieście, w trzech językach. Plan układam pod konkretnego gracza, nie pod szablon. I wciąż gram — bo padel to przede wszystkim frajda.</p>
+            </div>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ pas statystyk ============ -->
+  <section class="stats-band section-green" aria-label="W liczbach">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat" data-reveal><span class="big">USA</span><span class="lbl">miejsce urodzenia</span></div>
+        <div class="stat" data-reveal style="--d:.08s"><span class="big"><em>12</em> lat</span><span class="lbl">życia we Francji</span></div>
+        <div class="stat" data-reveal style="--d:.16s"><span class="big">top <em>3%</em></span><span class="lbl">graczy we Francji</span></div>
+        <div class="stat" data-reveal style="--d:.24s"><span class="big"><em>3</em> języki</span><span class="lbl">polski · français · english</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ oferta ============ -->
+  <section class="section section-noir" id="oferta" aria-labelledby="h-oferta">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="kicker mono">02 — treningi</span>
+        <h2 id="h-oferta">Wybierz swój <em>format</em></h2>
+        <p>Ceny ustalam indywidualnie — zależą od formatu, miejsca i częstotliwości. Każdy trening zaczynamy od tego, jak grasz, a nie od szablonu.</p>
+      </div>
+      <ul class="offer-list" id="offer-list">
+        <li data-reveal><a class="offer-row" href="#rezerwacja" data-img="https://images.unsplash.com/photo-1646651105454-6c167ea6f83b?w=640&q=75&auto=format&fit=crop">
+          <span class="idx mono">01</span>
+          <div>
+            <h3>Trening indywidualny 1:1</h3>
+            <p>Pełna uwaga na twojej grze. Analiza, korekta, plan na kolejne tygodnie — najszybsza droga do progresu.</p>
+          </div>
+          <span class="meta">60–90 min<span class="arr" aria-hidden="true">→</span></span>
+        </a></li>
+        <li data-reveal><a class="offer-row" href="#rezerwacja" data-img="https://images.unsplash.com/photo-1646649852033-7e0f3d679f8b?w=640&q=75&auto=format&fit=crop">
+          <span class="idx mono">02</span>
+          <div>
+            <h3>Trening grupowy 2–4</h3>
+            <p>Mała grupa, dużo grania. Sytuacje meczowe, taktyka i komunikacja w parze.</p>
+          </div>
+          <span class="meta">90 min<span class="arr" aria-hidden="true">→</span></span>
+        </a></li>
+        <li data-reveal><a class="offer-row" href="#rezerwacja" data-img="https://images.unsplash.com/photo-1612534847738-b3af9bc31f0c?w=640&q=75&auto=format&fit=crop">
+          <span class="idx mono">03</span>
+          <div>
+            <h3>Kurs intro od zera</h3>
+            <p>Od pierwszego odbicia do pierwszego meczu. Zasady, podstawowe uderzenia, poruszanie się po korcie.</p>
+          </div>
+          <span class="meta">cykl 4 spotkań<span class="arr" aria-hidden="true">→</span></span>
+        </a></li>
+        <li data-reveal><a class="offer-row" href="#rezerwacja" data-img="https://images.unsplash.com/photo-1658723826297-fe4d1b1e6600?w=640&q=75&auto=format&fit=crop">
+          <span class="idx mono">04</span>
+          <div>
+            <h3>Eventy firmowe</h3>
+            <p>Padel na integrację — turniej albo luźna rotacja. Prowadzę w trzech językach, format pod grupę.</p>
+          </div>
+          <span class="meta">na zamówienie<span class="arr" aria-hidden="true">→</span></span>
+        </a></li>
+      </ul>
+    </div>
+    <div class="offer-preview" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <!-- ============ dlaczego ja ============ -->
+  <section class="section" id="dlaczego" aria-labelledby="h-dlaczego">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="kicker mono">03 — dlaczego ja</span>
+        <h2 id="h-dlaczego">Uczę tego, w co sam <em>gram</em></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-col" data-reveal>
+          <span class="idx mono">01</span>
+          <h3>Zawodnik, nie teoretyk</h3>
+          <p>Wciąż gram i startuję. Rozumiem padla od środka — wiem, co działa na korcie, a co tylko na tablicy.</p>
+        </div>
+        <div class="why-col" data-reveal style="--d:.1s">
+          <span class="idx mono">02</span>
+          <h3>Trzy języki, zero bariery</h3>
+          <p>Polski, francuski, angielski — trening w twoim języku. W Warszawie pełnej ekspatów to realna różnica.</p>
+        </div>
+        <div class="why-col" data-reveal style="--d:.2s">
+          <span class="idx mono">03</span>
+          <h3>Plan szyty pod ciebie</h3>
+          <p>Najpierw patrzę, jak grasz. Potem układam plan pod twój cel, poziom i styl — i go pilnuję.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ galeria ============ -->
+  <section class="section section-ivory2" aria-label="Padel w kadrach" style="padding-block:clamp(3rem,7vw,6rem)">
+    <div class="container">
+      <div class="gallery">
+        <figure class="ph img-reveal" data-reveal data-parallax>
+          <img src="https://images.unsplash.com/photo-1646649853703-7645147474ba?w=1200&q=80&auto=format&fit=crop" alt="Dwie rakiety do padla i piłki na niebieskiej nawierzchni kortu" loading="lazy">
+          <figcaption>sprzęt nie gra sam — ale pomaga</figcaption>
+        </figure>
+        <figure class="ph img-reveal" data-reveal data-parallax style="--d:.1s">
+          <img src="https://images.unsplash.com/photo-1574379989050-bfd9e1a8a543?w=900&q=80&auto=format&fit=crop" alt="Piłka do padla rzucająca cień na zielonej nawierzchni" loading="lazy">
+          <figcaption>wszystko zaczyna się od piłki</figcaption>
+        </figure>
+        <figure class="ph img-reveal" data-reveal data-parallax style="--d:.2s">
+          <img src="https://images.unsplash.com/photo-1709587825415-814c2d7cfce7?w=1200&q=80&auto=format&fit=crop" alt="Kort do padla z siatką i szklanymi ścianami" loading="lazy">
+          <figcaption>kort — najlepsze biuro w mieście</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ opinie ============ -->
+  <section class="section" id="opinie" aria-labelledby="h-opinie">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="kicker mono">04 — opinie</span>
+        <h2 id="h-opinie">Co mówią po <em>treningu</em></h2>
+        <span class="note">[przykładowe opinie — podmienię na prawdziwe]</span>
+      </div>
+      <ul class="quotes">
+        <li data-reveal><figure class="quote">
+          <blockquote>Po dwóch miesiącach z Mateuszem wygrałam pierwszy turniej klubowy. Konkretna praca nad wolejem i pozycją, zero lania wody."</blockquote>
+          <figcaption>Ola — gra od roku</figcaption>
+        </figure></li>
+        <li data-reveal style="--d:.1s"><figure class="quote">
+          <blockquote lang="en">Coaching in English, real match situations, zero fluff. My bandeja finally works — and I understand why."</blockquote>
+          <figcaption>Tom — ekspat, Londyn → Warszawa</figcaption>
+        </figure></li>
+        <li data-reveal style="--d:.2s"><figure class="quote">
+          <blockquote>Zaczynałem od zera po czterdziestce. Mateusz rozłożył grę na proste kroki — po kursie intro gram regularnie z kolegami."</blockquote>
+          <figcaption>Paweł — po kursie intro</figcaption>
+        </figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ rezerwacja ============ -->
+  <section class="section section-noir booking" id="rezerwacja" aria-labelledby="h-rezerwacja">
+    <div class="booking-bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1646649851800-48dba35edc76?w=1600&q=70&auto=format&fit=crop" alt="" loading="lazy">
+    </div>
+    <div class="container">
+      <div class="booking-grid">
+        <div data-reveal>
+          <span class="kicker mono">05 — rezerwacja</span>
+          <h2 id="h-rezerwacja">Zagrajmy. Pierwszy trening <em>umówisz w minutę</em></h2>
+          <p style="color:var(--mute-d); margin-top:1.4rem; max-width:46ch;">Napisz, na jakim jesteś poziomie i czego chcesz się nauczyć. Odpowiadam zwykle tego samego dnia — w języku, w którym napiszesz.</p>
+          <ul class="contact-list">
+            <li><span class="lbl">e-mail</span><a class="u-link" href="mailto:amarowiczmateusz1@gmail.com">amarowiczmateusz1@gmail.com</a></li>
+            <li><span class="lbl">telefon</span><a class="u-link" href="tel:+33782143111">+33 7 82 14 31 11</a></li>
+            <li><span class="lbl">instagram</span><a class="u-link" href="https://www.instagram.com/mateusz.amarowicz" rel="noopener" target="_blank">@mateusz.amarowicz</a></li>
+          </ul>
+          <p class="contact-loc">Trenuję w klubach w całej Warszawie — po obu stronach Wisły. <span class="mono" style="color:var(--brass); filter:brightness(1.3)">[lista klubów do uzupełnienia]</span></p>
+          <span class="note">certyfikaty i ranking — uzupełnię po 19.06.2026</span>
+        </div>
+        <form class="form" id="contact-form" data-reveal style="--d:.12s">
+          <div class="form-row">
+            <div class="field">
+              <label for="f-name">imię</label>
+              <input id="f-name" name="name" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">e-mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-level">poziom</label>
+            <select id="f-level" name="level">
+              <option>zaczynam od zera</option>
+              <option>gram rekreacyjnie</option>
+              <option>gram regularnie, chcę więcej</option>
+              <option>przychodzę z tenisa / squasha</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">wiadomość</label>
+            <textarea id="f-msg" name="msg" placeholder="Czego chcesz się nauczyć? Kiedy masz czas na trening?" required></textarea>
+          </div>
+          <button class="btn btn-light magnetic" type="submit">Wyślij i zarezerwuj <span class="arr" aria-hidden="true">→</span></button>
+          <p class="form-hint">Formularz otworzy twój program pocztowy. Wolisz krócej? Napisz na Instagramie.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="name">Amarowicz Padel Training — Mateusz Amarowicz</span>
+    <span class="mono">polski · français · english · warszawa</span>
+    <a class="u-link" href="https://www.instagram.com/mateusz.amarowicz" rel="noopener" target="_blank">instagram</a>
+    <span>© 2026</span>
+    <a class="to-top" href="#start">do góry <span class="arr" aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var motionOK = root.classList.contains('motion-ok');
+  var libsOK = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+  var preloader = document.querySelector('.preloader');
+
+  /* Awaryjnie: bez bibliotek lub bez ruchu — wszystko widoczne od razu */
+  if (!libsOK || !motionOK) {
+    root.classList.remove('motion-ok');
+    root.classList.add('is-loaded');
+    if (preloader) preloader.style.display = 'none';
+  }
+
+  /* ---------- formularz: mailto ---------- */
+  var form = document.getElementById('contact-form');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = new FormData(form);
+    var subject = encodeURIComponent('Rezerwacja treningu — ' + d.get('name'));
+    var body = encodeURIComponent(
+      'Imię: ' + d.get('name') + '\nE-mail: ' + d.get('email') +
+      '\nPoziom: ' + d.get('level') + '\n\n' + d.get('msg')
+    );
+    window.location.href = 'mailto:amarowiczmateusz1@gmail.com?subject=' + subject + '&body=' + body;
+  });
+
+  if (!libsOK || !motionOK) return; /* dalej tylko wersja animowana */
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Lenis: maślany scroll ---------- */
+  var lenis = null;
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis();
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var target = document.querySelector(a.getAttribute('href'));
+      if (target && lenis) { e.preventDefault(); lenis.scrollTo(target, { offset: -10 }); }
+    });
+  });
+
+  /* ---------- preloader z licznikiem (pomijany przy kolejnej wizycie w sesji) ---------- */
+  var introDone = false;
+  function finishIntro(){
+    if (introDone) return;
+    introDone = true;
+    root.classList.add('is-loaded');
+    /* twardy bezpiecznik: preloader nigdy nie może zasłaniać strony na stałe */
+    setTimeout(function(){ preloader.style.display = 'none'; }, 1200);
+  }
+  setTimeout(finishIntro, 2600); /* bezpiecznik */
+
+  var seen = false;
+  try { seen = sessionStorage.getItem('ma-preloader') === '1'; } catch(err){}
+
+  if (seen) {
+    preloader.style.display = 'none';
+    setTimeout(finishIntro, 80);
+  } else {
+    try { sessionStorage.setItem('ma-preloader', '1'); } catch(err){}
+    var count = { v: 0 };
+    var countEl = preloader.querySelector('.pre-count');
+    gsap.timeline()
+      .to(count, {
+        v: 100, duration: 0.95, ease: 'power2.inOut',
+        onUpdate: function(){ countEl.textContent = String(Math.round(count.v)).padStart(2, '0'); }
+      })
+      .to(preloader, {
+        yPercent: -100, duration: 0.75, ease: 'power3.inOut',
+        onStart: finishIntro,
+        onComplete: function(){ preloader.style.display = 'none'; }
+      }, '+=0.1');
+  }
+
+  /* ---------- reveale na scroll (IntersectionObserver — niezależne od tickera GSAP) ---------- */
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* ---------- parallaksa zdjęć (transform only) ---------- */
+  gsap.utils.toArray('[data-parallax]').forEach(function(fig){
+    var img = fig.querySelector('img');
+    gsap.fromTo(img, { yPercent: -6 }, {
+      yPercent: 6, ease: 'none',
+      scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+
+  /* ---------- pływający podgląd zdjęcia przy ofercie ---------- */
+  var preview = document.querySelector('.offer-preview');
+  var previewImg = preview.querySelector('img');
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var xTo = gsap.quickTo(preview, 'x', { duration: 0.45, ease: 'power3.out' });
+    var yTo = gsap.quickTo(preview, 'y', { duration: 0.45, ease: 'power3.out' });
+    var list = document.getElementById('offer-list');
+    list.addEventListener('mousemove', function(e){
+      xTo(e.clientX + 28);
+      yTo(e.clientY - 100);
+    });
+    list.querySelectorAll('.offer-row').forEach(function(row){
+      row.addEventListener('mouseenter', function(){
+        previewImg.src = row.getAttribute('data-img');
+        gsap.to(preview, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'power3.out' });
+      });
+      row.addEventListener('mouseleave', function(){
+        gsap.to(preview, { autoAlpha: 0, scale: 0.85, duration: 0.3, ease: 'power3.in' });
+      });
+    });
+  }
+
+  /* ---------- magnetyczne CTA ---------- */
+  if (window.matchMedia('(pointer:fine)').matches) {
+    document.querySelectorAll('.magnetic').forEach(function(btn){
+      btn.addEventListener('mousemove', function(e){
+        var r = btn.getBoundingClientRect();
+        gsap.to(btn, {
+          x: (e.clientX - r.left - r.width / 2) * 0.25,
+          y: (e.clientY - r.top - r.height / 2) * 0.3,
+          duration: 0.4, ease: 'power3.out'
+        });
+      });
+      btn.addEventListener('mouseleave', function(){
+        gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' });
+      });
+    });
+  }
+
+  /* ---------- odświeżenie po załadowaniu fontów/obrazów ---------- */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+  }
+  window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>
