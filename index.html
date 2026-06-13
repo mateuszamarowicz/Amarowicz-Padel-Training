@@ -97,9 +97,22 @@ html:not(.motion-ok) .preloader{ display:none; }
 .brand{ text-decoration:none; font-family:var(--serif); font-size:1.25rem; }
 .brand sup{ font-family:var(--mono); font-size:.6rem; letter-spacing:.1em; margin-left:.4rem; vertical-align:super; }
 .site-nav{ display:flex; align-items:baseline; gap:2rem; }
-.site-nav .lang{ color:#EFEAE0; opacity:.65; }
 .nav-cta{ text-decoration:none; font-weight:500; font-size:.95rem; }
-@media (max-width:36rem){ .site-nav .lang{ display:none; } }
+.lang-switch{ display:flex; gap:1rem; }
+.lang-switch button{
+  background:none; border:0; cursor:pointer; color:inherit;
+  font-family:var(--mono); font-size:.76rem; letter-spacing:.07em;
+  opacity:.55; padding:.15rem 0; border-bottom:1px solid transparent;
+  transition:opacity .3s ease;
+}
+.lang-switch button:hover{ opacity:1; }
+.lang-switch button[aria-pressed="true"]{ opacity:1; border-bottom-color:currentColor; }
+@media (max-width:36rem){
+  .nav-cta{ display:none; }
+  .brand sup{ display:none; }
+  .lang-switch{ gap:.8rem; }
+  .lang-switch button{ font-size:.7rem; }
+}
 
 /* podkreślenia linków */
 .u-link{ position:relative; text-decoration:none; }
@@ -235,6 +248,19 @@ html:not(.motion-ok) .ph img{ height:100%; top:0; }
   color:var(--ivory); background:rgba(21,19,15,.55); padding:.35rem .7rem;
 }
 
+/* ============ o mnie ============ */
+.about-grid{ display:grid; gap:clamp(2.5rem,6vw,5rem); grid-template-columns:1fr; align-items:center; }
+@media (min-width:62rem){ .about-grid{ grid-template-columns:5fr 7fr; } }
+.about-photo{ max-width:32rem; }
+.about-photo .ph{ aspect-ratio:4/5; }
+.about-role{ display:block; color:var(--brass-d); margin-bottom:1rem; }
+.about-text h2{ max-width:16ch; margin-bottom:1.6rem; }
+.about-text p{ color:var(--mute-l); margin-bottom:1.2rem; max-width:56ch; }
+.about-text p strong{ font-weight:500; color:var(--noir); }
+.about-actions{ display:flex; flex-wrap:wrap; gap:.9rem; margin-top:2rem; }
+.about-actions .btn-ghost{ color:var(--noir); border-color:rgba(21,19,15,.3); }
+.about-actions .btn-ghost:hover{ border-color:var(--noir); color:var(--noir); }
+
 /* ============ historia ============ */
 .story-grid{ display:grid; gap:clamp(3rem,6vw,6rem); grid-template-columns:1fr; align-items:start; }
 @media (min-width:62rem){ .story-grid{ grid-template-columns:5fr 6fr; } }
@@ -323,13 +349,35 @@ html:not(.motion-ok) .offer-preview{ display:none; }
 .booking-bg{ position:absolute; inset:0; z-index:0; }
 .booking-bg img{ width:100%; height:100%; object-fit:cover; opacity:.16; }
 .booking .container{ position:relative; z-index:2; }
-.booking-grid{ display:grid; gap:clamp(3rem,6vw,6rem); grid-template-columns:1fr; }
+.booking-grid{ display:grid; gap:clamp(3rem,6vw,6rem); grid-template-columns:1fr; align-items:start; }
 @media (min-width:62rem){ .booking-grid{ grid-template-columns:6fr 5fr; } }
 .contact-list{ list-style:none; margin-top:2.5rem; }
 .contact-list li{ border-top:1px solid rgba(241,236,226,.16); padding:1.3rem 0; display:flex; flex-wrap:wrap; gap:.3rem 1.6rem; align-items:baseline; }
 .contact-list .lbl{ font-family:var(--mono); font-size:.74rem; letter-spacing:.07em; color:var(--mute-d); min-width:6.5rem; }
 .contact-list a{ font-family:var(--serif); font-size:clamp(1.15rem,2.4vw,1.6rem); }
 .contact-loc{ color:var(--mute-d); margin-top:1.6rem; max-width:46ch; font-size:.95rem; }
+
+/* przełącznik kalendarz / formularz */
+.booking-tabs{
+  display:inline-flex; gap:.3rem; margin-bottom:2rem;
+  border:1px solid rgba(241,236,226,.22); border-radius:999px; padding:.3rem;
+}
+.booking-tab{
+  background:none; border:0; cursor:pointer; color:var(--ivory);
+  font-family:var(--sans); font-weight:500; font-size:.92rem;
+  padding:.6rem 1.25rem; border-radius:999px; opacity:.62;
+  transition:opacity .3s ease, background .3s ease, color .3s ease;
+}
+.booking-tab:hover{ opacity:1; }
+.booking-tab[aria-selected="true"]{ opacity:1; background:var(--brass); color:var(--ivory); }
+.booking-panel[hidden]{ display:none; }
+
+/* karta kalendarza */
+.cal-card h3{ font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.1; margin-bottom:1rem; }
+.cal-card p{ color:var(--mute-d); max-width:42ch; margin-bottom:1.8rem; }
+.cal-embed{ width:100%; border:1px solid rgba(241,236,226,.2); border-radius:.75rem; min-height:34rem; margin-bottom:1.2rem; }
+.cal-sync{ display:flex; align-items:center; gap:.55rem; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; color:var(--mute-d); margin-top:1.2rem; }
+.cal-sync::before{ content:""; width:.5rem; height:.5rem; border-radius:50%; background:#7FB39B; box-shadow:0 0 0 3px rgba(127,179,155,.18); }
 
 .form{ display:grid; gap:1.7rem; }
 .field label{ display:block; font-family:var(--mono); font-size:.72rem; letter-spacing:.07em; color:var(--mute-d); margin-bottom:.3rem; }
@@ -365,7 +413,7 @@ html:not(.motion-ok) .offer-preview{ display:none; }
 </head>
 <body>
 
-<a class="skip-link" href="#main">Przejdź do treści</a>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Przejdź do treści</a>
 
 <div class="preloader" aria-hidden="true">
   <span class="pre-name">Amarowicz <em>padel training</em></span>
@@ -374,101 +422,130 @@ html:not(.motion-ok) .offer-preview{ display:none; }
 
 <header class="site-header">
   <a class="brand" href="#start">Amarowicz<sup>padel training</sup></a>
-  <nav class="site-nav" aria-label="Nawigacja">
-    <span class="lang mono">polski · français · english</span>
-    <a class="nav-cta u-link" href="#rezerwacja">zarezerwuj trening</a>
+  <nav class="site-nav" aria-label="Nawigacja / navigation">
+    <div class="lang-switch" role="group" aria-label="Język strony / langue / language">
+      <button type="button" data-lang="pl" aria-pressed="true">polski</button>
+      <button type="button" data-lang="fr" aria-pressed="false">français</button>
+      <button type="button" data-lang="en" aria-pressed="false">english</button>
+    </div>
+    <a class="nav-cta u-link" href="#rezerwacja" data-i18n="nav.cta">zarezerwuj trening</a>
   </nav>
 </header>
 
 <main id="main">
 
   <!-- ============ hero ============ -->
-  <section class="hero" id="start" aria-label="Wstęp">
+  <section class="hero" id="start" aria-label="Intro">
     <figure class="hero-bg" aria-hidden="true">
       <img src="https://images.unsplash.com/photo-1709587824751-dd30420f5cf3?w=2000&q=80&auto=format&fit=crop" alt="" fetchpriority="high">
     </figure>
     <div class="hero-content">
       <p class="hero-kicker mono intro-fade">
-        <span>trener padla — warszawa</span><span aria-hidden="true">·</span>
+        <span data-i18n="hero.kicker">trener padla — warszawa</span><span aria-hidden="true">·</span>
         <span>polski · français · english</span>
       </p>
       <h1 class="hero-title">
         <span class="line"><span class="line-in">Amarowicz</span></span>
         <span class="line"><span class="line-in"><em>padel training</em></span></span>
       </h1>
-      <p class="hero-lead intro-fade">Jestem Mateusz — od kortów Paryża do Warszawy. Nauczę cię grać w padla po polsku, po francusku albo po angielsku. Sam wciąż gram, więc uczę tego, co naprawdę działa.</p>
+      <p class="hero-lead intro-fade" data-i18n="hero.lead">Jestem Mateusz — od kortów Paryża do Warszawy. Nauczę cię grać w padla po polsku, po francusku albo po angielsku. Sam wciąż gram, więc uczę tego, co naprawdę działa.</p>
       <div class="hero-ctas intro-fade">
-        <a class="btn btn-light magnetic" href="#rezerwacja">Zarezerwuj trening <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#historia">Moja historia</a>
+        <a class="btn btn-light magnetic" href="#rezerwacja"><span data-i18n="cta.book">Zarezerwuj trening</span> <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#o-mnie" data-i18n="cta.about">Poznaj mnie</a>
       </div>
     </div>
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-seq">
           <span class="word">padel</span><span class="dot">●</span>
-          <span class="tag">warszawa</span><span class="dot">●</span>
-          <span class="word"><em>zarezerwuj trening</em></span><span class="dot">●</span>
+          <span class="tag" data-i18n="mq.city">warszawa</span><span class="dot">●</span>
+          <span class="word"><em data-i18n="mq.book">zarezerwuj trening</em></span><span class="dot">●</span>
           <span class="tag">polski · français · english</span><span class="dot">●</span>
-          <span class="word">top 3% graczy we Francji</span><span class="dot">●</span>
-          <span class="tag">technika · taktyka · frajda</span><span class="dot">●</span>
+          <span class="word" data-i18n="mq.top">top 3% graczy we Francji</span><span class="dot">●</span>
+          <span class="tag" data-i18n="mq.ttf">technika · taktyka · frajda</span><span class="dot">●</span>
         </div>
         <div class="marquee-seq">
           <span class="word">padel</span><span class="dot">●</span>
-          <span class="tag">warszawa</span><span class="dot">●</span>
-          <span class="word"><em>zarezerwuj trening</em></span><span class="dot">●</span>
+          <span class="tag" data-i18n="mq.city">warszawa</span><span class="dot">●</span>
+          <span class="word"><em data-i18n="mq.book">zarezerwuj trening</em></span><span class="dot">●</span>
           <span class="tag">polski · français · english</span><span class="dot">●</span>
-          <span class="word">top 3% graczy we Francji</span><span class="dot">●</span>
-          <span class="tag">technika · taktyka · frajda</span><span class="dot">●</span>
+          <span class="word" data-i18n="mq.top">top 3% graczy we Francji</span><span class="dot">●</span>
+          <span class="tag" data-i18n="mq.ttf">technika · taktyka · frajda</span><span class="dot">●</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ o mnie ============ -->
+  <section class="section" id="o-mnie" aria-labelledby="h-about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-photo" data-reveal>
+          <figure class="ph img-reveal" data-reveal data-parallax>
+            <img src="https://images.unsplash.com/photo-1646649852033-7e0f3d679f8b?w=1200&q=80&auto=format&fit=crop" alt="Mateusz Amarowicz na korcie do padla" loading="lazy">
+            <figcaption data-i18n="about.cap">to ja — na korcie czuję się jak w domu</figcaption>
+          </figure>
+          <span class="note" data-i18n="about.photonote">[zdjęcie tymczasowe — podmień na swoje]</span>
+        </div>
+        <div class="about-text" data-reveal style="--d:.1s">
+          <span class="about-role mono" data-i18n="about.role">trener padla · zawodnik</span>
+          <h2 id="h-about" data-i18n="about.title">Cześć, jestem <em>Mateusz</em></h2>
+          <p data-i18n="about.p1">Urodziłem się w Stanach, dorastałem we Francji — dwanaście lat — a dziś gram i trenuję w Warszawie. Padel złapał mnie w Paryżu i już nie puścił: trzy lata gry zawodowej, setki godzin na korcie i miejsce w <strong>top 3% graczy we Francji</strong>.</p>
+          <p data-i18n="about.p2">Gram na lewej stronie, tej która kończy punkty — i dokładnie tego uczę: nie tylko jak uderzyć, ale kiedy i po co. Trenuję po polsku, francusku i angielsku, a plan układam pod ciebie, nie pod szablon. Bo padel to dla mnie technika, taktyka, kondycja i czysta frajda z gry.</p>
+          <div class="about-actions">
+            <a class="btn magnetic" href="#rezerwacja"><span data-i18n="cta.book">Zarezerwuj trening</span> <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#historia" data-i18n="cta.story">Moja historia</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ historia ============ -->
-  <section class="section" id="historia" aria-labelledby="h-historia">
+  <section class="section section-ivory2" id="historia" aria-labelledby="h-historia">
     <div class="container">
       <div class="section-head" data-reveal>
-        <span class="kicker mono">01 — moja historia</span>
-        <h2 id="h-historia">Trzy kraje, trzy języki, <em>jeden kort</em></h2>
+        <span class="kicker mono" data-i18n="hist.kicker">01 — moja historia</span>
+        <h2 id="h-historia" data-i18n="hist.title">Trzy kraje, trzy języki, <em>jeden kort</em></h2>
       </div>
       <div class="story-grid">
         <div class="story-photo">
           <figure class="ph img-reveal" data-reveal data-parallax>
             <img src="https://images.unsplash.com/photo-1646651105426-e8c8ee9badde?w=1200&q=80&auto=format&fit=crop" alt="Zawodnik padla sięgający po piłkę nad głową" loading="lazy">
-            <figcaption>lewa strona — strona, która kończy punkty</figcaption>
+            <figcaption data-i18n="hist.cap">lewa strona — strona, która kończy punkty</figcaption>
           </figure>
         </div>
         <ol class="chapters">
           <li data-reveal><div class="chapter">
             <span class="idx mono">01</span>
             <div>
-              <span class="where">stany zjednoczone</span>
-              <h3>Urodzony w USA</h3>
-              <p>Tu się urodziłem i stąd mam angielski jak z domu — bo z domu. Sport był u nas zawsze: cokolwiek dało się odbić, odbijałem.</p>
+              <span class="where" data-i18n="hist.1.where">stany zjednoczone</span>
+              <h3 data-i18n="hist.1.h">Urodzony w USA</h3>
+              <p data-i18n="hist.1.p">Tu się urodziłem i stąd mam angielski jak z domu — bo z domu. Sport był u nas zawsze: cokolwiek dało się odbić, odbijałem.</p>
             </div>
           </div></li>
           <li data-reveal><div class="chapter">
             <span class="idx mono">02</span>
             <div>
-              <span class="where">francja — 12 lat</span>
-              <h3>Dorastałem we Francji</h3>
-              <p>Dwanaście lat życia. Tam dorastałem, tam nauczyłem się francuskiego i tam pierwszy raz wszedłem na kort padlowy. Wystarczyła jedna wymiana.</p>
+              <span class="where" data-i18n="hist.2.where">francja — 12 lat</span>
+              <h3 data-i18n="hist.2.h">Dorastałem we Francji</h3>
+              <p data-i18n="hist.2.p">Dwanaście lat życia. Tam dorastałem, tam nauczyłem się francuskiego i tam pierwszy raz wszedłem na kort padlowy. Wystarczyła jedna wymiana.</p>
             </div>
           </div></li>
           <li data-reveal><div class="chapter">
             <span class="idx mono">03</span>
             <div>
-              <span class="where">paryż — gra zawodowa</span>
-              <h3>Top 3% graczy we Francji</h3>
-              <p>Trzy lata na poziomie zawodowym. Turnieje, sparingi, setki godzin treningu. Gram na lewej stronie — tej, która wymaga zimnej głowy i kończy akcje.</p>
+              <span class="where" data-i18n="hist.3.where">paryż — gra zawodowa</span>
+              <h3 data-i18n="hist.3.h">Top 3% graczy we Francji</h3>
+              <p data-i18n="hist.3.p">Trzy lata na poziomie zawodowym. Turnieje, sparingi, setki godzin treningu. Gram na lewej stronie — tej, która wymaga zimnej głowy i kończy akcje.</p>
             </div>
           </div></li>
           <li data-reveal><div class="chapter">
             <span class="idx mono">04</span>
             <div>
-              <span class="where">warszawa — dziś</span>
-              <h3>Trenuję graczy w Warszawie</h3>
-              <p>W całym mieście, w trzech językach. Plan układam pod konkretnego gracza, nie pod szablon. I wciąż gram — bo padel to przede wszystkim frajda.</p>
+              <span class="where" data-i18n="hist.4.where">warszawa — dziś</span>
+              <h3 data-i18n="hist.4.h">Trenuję graczy w Warszawie</h3>
+              <p data-i18n="hist.4.p">W całym mieście, w trzech językach. Plan układam pod konkretnego gracza, nie pod szablon. I wciąż gram — bo padel to przede wszystkim frajda.</p>
             </div>
           </div></li>
         </ol>
@@ -477,13 +554,13 @@ html:not(.motion-ok) .offer-preview{ display:none; }
   </section>
 
   <!-- ============ pas statystyk ============ -->
-  <section class="stats-band section-green" aria-label="W liczbach">
+  <section class="stats-band section-green" aria-label="W liczbach / en chiffres / in numbers">
     <div class="container">
       <div class="stats-row">
-        <div class="stat" data-reveal><span class="big">USA</span><span class="lbl">miejsce urodzenia</span></div>
-        <div class="stat" data-reveal style="--d:.08s"><span class="big"><em>12</em> lat</span><span class="lbl">życia we Francji</span></div>
-        <div class="stat" data-reveal style="--d:.16s"><span class="big">top <em>3%</em></span><span class="lbl">graczy we Francji</span></div>
-        <div class="stat" data-reveal style="--d:.24s"><span class="big"><em>3</em> języki</span><span class="lbl">polski · français · english</span></div>
+        <div class="stat" data-reveal><span class="big">USA</span><span class="lbl" data-i18n="stat.born">miejsce urodzenia</span></div>
+        <div class="stat" data-reveal style="--d:.08s"><span class="big" data-i18n="stat.years"><em>12</em> lat</span><span class="lbl" data-i18n="stat.years.lbl">życia we Francji</span></div>
+        <div class="stat" data-reveal style="--d:.16s"><span class="big">top <em>3%</em></span><span class="lbl" data-i18n="stat.top.lbl">graczy we Francji</span></div>
+        <div class="stat" data-reveal style="--d:.24s"><span class="big" data-i18n="stat.langs"><em>3</em> języki</span><span class="lbl">polski · français · english</span></div>
       </div>
     </div>
   </section>
@@ -492,42 +569,42 @@ html:not(.motion-ok) .offer-preview{ display:none; }
   <section class="section section-noir" id="oferta" aria-labelledby="h-oferta">
     <div class="container">
       <div class="section-head" data-reveal>
-        <span class="kicker mono">02 — treningi</span>
-        <h2 id="h-oferta">Wybierz swój <em>format</em></h2>
-        <p>Ceny ustalam indywidualnie — zależą od formatu, miejsca i częstotliwości. Każdy trening zaczynamy od tego, jak grasz, a nie od szablonu.</p>
+        <span class="kicker mono" data-i18n="offer.kicker">02 — treningi</span>
+        <h2 id="h-oferta" data-i18n="offer.title">Wybierz swój <em>format</em></h2>
+        <p data-i18n="offer.intro">Ceny ustalam indywidualnie — zależą od formatu, miejsca i częstotliwości. Każdy trening zaczynamy od tego, jak grasz, a nie od szablonu.</p>
       </div>
       <ul class="offer-list" id="offer-list">
         <li data-reveal><a class="offer-row" href="#rezerwacja" data-img="https://images.unsplash.com/photo-1646651105454-6c167ea6f83b?w=640&q=75&auto=format&fit=crop">
           <span class="idx mono">01</span>
           <div>
-            <h3>Trening indywidualny 1:1</h3>
-            <p>Pełna uwaga na twojej grze. Analiza, korekta, plan na kolejne tygodnie — najszybsza droga do progresu.</p>
+            <h3 data-i18n="offer.1.h">Trening indywidualny 1:1</h3>
+            <p data-i18n="offer.1.p">Pełna uwaga na twojej grze. Analiza, korekta, plan na kolejne tygodnie — najszybsza droga do progresu.</p>
           </div>
-          <span class="meta">60–90 min<span class="arr" aria-hidden="true">→</span></span>
+          <span class="meta"><span data-i18n="offer.1.meta">60–90 min</span><span class="arr" aria-hidden="true">→</span></span>
         </a></li>
         <li data-reveal><a class="offer-row" href="#rezerwacja" data-img="https://images.unsplash.com/photo-1646649852033-7e0f3d679f8b?w=640&q=75&auto=format&fit=crop">
           <span class="idx mono">02</span>
           <div>
-            <h3>Trening grupowy 2–4</h3>
-            <p>Mała grupa, dużo grania. Sytuacje meczowe, taktyka i komunikacja w parze.</p>
+            <h3 data-i18n="offer.2.h">Trening grupowy 2–4</h3>
+            <p data-i18n="offer.2.p">Mała grupa, dużo grania. Sytuacje meczowe, taktyka i komunikacja w parze.</p>
           </div>
-          <span class="meta">90 min<span class="arr" aria-hidden="true">→</span></span>
+          <span class="meta"><span data-i18n="offer.2.meta">90 min</span><span class="arr" aria-hidden="true">→</span></span>
         </a></li>
         <li data-reveal><a class="offer-row" href="#rezerwacja" data-img="https://images.unsplash.com/photo-1612534847738-b3af9bc31f0c?w=640&q=75&auto=format&fit=crop">
           <span class="idx mono">03</span>
           <div>
-            <h3>Kurs intro od zera</h3>
-            <p>Od pierwszego odbicia do pierwszego meczu. Zasady, podstawowe uderzenia, poruszanie się po korcie.</p>
+            <h3 data-i18n="offer.3.h">Kurs intro od zera</h3>
+            <p data-i18n="offer.3.p">Od pierwszego odbicia do pierwszego meczu. Zasady, podstawowe uderzenia, poruszanie się po korcie.</p>
           </div>
-          <span class="meta">cykl 4 spotkań<span class="arr" aria-hidden="true">→</span></span>
+          <span class="meta"><span data-i18n="offer.3.meta">cykl 4 spotkań</span><span class="arr" aria-hidden="true">→</span></span>
         </a></li>
         <li data-reveal><a class="offer-row" href="#rezerwacja" data-img="https://images.unsplash.com/photo-1658723826297-fe4d1b1e6600?w=640&q=75&auto=format&fit=crop">
           <span class="idx mono">04</span>
           <div>
-            <h3>Eventy firmowe</h3>
-            <p>Padel na integrację — turniej albo luźna rotacja. Prowadzę w trzech językach, format pod grupę.</p>
+            <h3 data-i18n="offer.4.h">Eventy firmowe</h3>
+            <p data-i18n="offer.4.p">Padel na integrację — turniej albo luźna rotacja. Prowadzę w trzech językach, format pod grupę.</p>
           </div>
-          <span class="meta">na zamówienie<span class="arr" aria-hidden="true">→</span></span>
+          <span class="meta"><span data-i18n="offer.4.meta">na zamówienie</span><span class="arr" aria-hidden="true">→</span></span>
         </a></li>
       </ul>
     </div>
@@ -538,44 +615,44 @@ html:not(.motion-ok) .offer-preview{ display:none; }
   <section class="section" id="dlaczego" aria-labelledby="h-dlaczego">
     <div class="container">
       <div class="section-head" data-reveal>
-        <span class="kicker mono">03 — dlaczego ja</span>
-        <h2 id="h-dlaczego">Uczę tego, w co sam <em>gram</em></h2>
+        <span class="kicker mono" data-i18n="why.kicker">03 — dlaczego ja</span>
+        <h2 id="h-dlaczego" data-i18n="why.title">Uczę tego, w co sam <em>gram</em></h2>
       </div>
       <div class="why-grid">
         <div class="why-col" data-reveal>
           <span class="idx mono">01</span>
-          <h3>Zawodnik, nie teoretyk</h3>
-          <p>Wciąż gram i startuję. Rozumiem padla od środka — wiem, co działa na korcie, a co tylko na tablicy.</p>
+          <h3 data-i18n="why.1.h">Zawodnik, nie teoretyk</h3>
+          <p data-i18n="why.1.p">Wciąż gram i startuję. Rozumiem padla od środka — wiem, co działa na korcie, a co tylko na tablicy.</p>
         </div>
         <div class="why-col" data-reveal style="--d:.1s">
           <span class="idx mono">02</span>
-          <h3>Trzy języki, zero bariery</h3>
-          <p>Polski, francuski, angielski — trening w twoim języku. W Warszawie pełnej ekspatów to realna różnica.</p>
+          <h3 data-i18n="why.2.h">Trzy języki, zero bariery</h3>
+          <p data-i18n="why.2.p">Polski, francuski, angielski — trening w twoim języku. W Warszawie pełnej ekspatów to realna różnica.</p>
         </div>
         <div class="why-col" data-reveal style="--d:.2s">
           <span class="idx mono">03</span>
-          <h3>Plan szyty pod ciebie</h3>
-          <p>Najpierw patrzę, jak grasz. Potem układam plan pod twój cel, poziom i styl — i go pilnuję.</p>
+          <h3 data-i18n="why.3.h">Plan szyty pod ciebie</h3>
+          <p data-i18n="why.3.p">Najpierw patrzę, jak grasz. Potem układam plan pod twój cel, poziom i styl — i go pilnuję.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ galeria ============ -->
-  <section class="section section-ivory2" aria-label="Padel w kadrach" style="padding-block:clamp(3rem,7vw,6rem)">
+  <section class="section section-ivory2" aria-label="Padel w kadrach / le padel en images / padel in frames" style="padding-block:clamp(3rem,7vw,6rem)">
     <div class="container">
       <div class="gallery">
         <figure class="ph img-reveal" data-reveal data-parallax>
           <img src="https://images.unsplash.com/photo-1646649853703-7645147474ba?w=1200&q=80&auto=format&fit=crop" alt="Dwie rakiety do padla i piłki na niebieskiej nawierzchni kortu" loading="lazy">
-          <figcaption>sprzęt nie gra sam — ale pomaga</figcaption>
+          <figcaption data-i18n="gal.1">sprzęt nie gra sam — ale pomaga</figcaption>
         </figure>
         <figure class="ph img-reveal" data-reveal data-parallax style="--d:.1s">
           <img src="https://images.unsplash.com/photo-1574379989050-bfd9e1a8a543?w=900&q=80&auto=format&fit=crop" alt="Piłka do padla rzucająca cień na zielonej nawierzchni" loading="lazy">
-          <figcaption>wszystko zaczyna się od piłki</figcaption>
+          <figcaption data-i18n="gal.2">wszystko zaczyna się od piłki</figcaption>
         </figure>
         <figure class="ph img-reveal" data-reveal data-parallax style="--d:.2s">
           <img src="https://images.unsplash.com/photo-1709587825415-814c2d7cfce7?w=1200&q=80&auto=format&fit=crop" alt="Kort do padla z siatką i szklanymi ścianami" loading="lazy">
-          <figcaption>kort — najlepsze biuro w mieście</figcaption>
+          <figcaption data-i18n="gal.3">kort — najlepsze biuro w mieście</figcaption>
         </figure>
       </div>
     </div>
@@ -585,22 +662,22 @@ html:not(.motion-ok) .offer-preview{ display:none; }
   <section class="section" id="opinie" aria-labelledby="h-opinie">
     <div class="container">
       <div class="section-head" data-reveal>
-        <span class="kicker mono">04 — opinie</span>
-        <h2 id="h-opinie">Co mówią po <em>treningu</em></h2>
-        <span class="note">[przykładowe opinie — podmienię na prawdziwe]</span>
+        <span class="kicker mono" data-i18n="rev.kicker">04 — opinie</span>
+        <h2 id="h-opinie" data-i18n="rev.title">Co mówią po <em>treningu</em></h2>
+        <span class="note" data-i18n="rev.note">[przykładowe opinie — podmienię na prawdziwe]</span>
       </div>
       <ul class="quotes">
         <li data-reveal><figure class="quote">
-          <blockquote>Po dwóch miesiącach z Mateuszem wygrałam pierwszy turniej klubowy. Konkretna praca nad wolejem i pozycją, zero lania wody."</blockquote>
-          <figcaption>Ola — gra od roku</figcaption>
+          <blockquote data-i18n="rev.1.q">Po dwóch miesiącach z Mateuszem wygrałam pierwszy turniej klubowy. Konkretna praca nad wolejem i pozycją, zero lania wody."</blockquote>
+          <figcaption data-i18n="rev.1.c">Ola — gra od roku</figcaption>
         </figure></li>
         <li data-reveal style="--d:.1s"><figure class="quote">
-          <blockquote lang="en">Coaching in English, real match situations, zero fluff. My bandeja finally works — and I understand why."</blockquote>
-          <figcaption>Tom — ekspat, Londyn → Warszawa</figcaption>
+          <blockquote data-i18n="rev.2.q">Trening po angielsku, realne sytuacje meczowe, zero ściemy. Moja bandeja wreszcie działa — i rozumiem dlaczego."</blockquote>
+          <figcaption data-i18n="rev.2.c">Tom — ekspat, Londyn → Warszawa</figcaption>
         </figure></li>
         <li data-reveal style="--d:.2s"><figure class="quote">
-          <blockquote>Zaczynałem od zera po czterdziestce. Mateusz rozłożył grę na proste kroki — po kursie intro gram regularnie z kolegami."</blockquote>
-          <figcaption>Paweł — po kursie intro</figcaption>
+          <blockquote data-i18n="rev.3.q">Zaczynałem od zera po czterdziestce. Mateusz rozłożył grę na proste kroki — po kursie intro gram regularnie z kolegami."</blockquote>
+          <figcaption data-i18n="rev.3.c">Paweł — po kursie intro</figcaption>
         </figure></li>
       </ul>
     </div>
@@ -614,44 +691,63 @@ html:not(.motion-ok) .offer-preview{ display:none; }
     <div class="container">
       <div class="booking-grid">
         <div data-reveal>
-          <span class="kicker mono">05 — rezerwacja</span>
-          <h2 id="h-rezerwacja">Zagrajmy. Pierwszy trening <em>umówisz w minutę</em></h2>
-          <p style="color:var(--mute-d); margin-top:1.4rem; max-width:46ch;">Napisz, na jakim jesteś poziomie i czego chcesz się nauczyć. Odpowiadam zwykle tego samego dnia — w języku, w którym napiszesz.</p>
+          <span class="kicker mono" data-i18n="book.kicker">05 — rezerwacja</span>
+          <h2 id="h-rezerwacja" data-i18n="book.title">Zagrajmy. Pierwszy trening <em>umówisz w minutę</em></h2>
+          <p style="color:var(--mute-d); margin-top:1.4rem; max-width:46ch;" data-i18n="book.intro">Wybierz termin prosto w kalendarzu albo napisz do mnie — odpowiadam zwykle tego samego dnia, w języku, w którym piszesz.</p>
           <ul class="contact-list">
             <li><span class="lbl">e-mail</span><a class="u-link" href="mailto:amarowiczmateusz1@gmail.com">amarowiczmateusz1@gmail.com</a></li>
-            <li><span class="lbl">telefon</span><a class="u-link" href="tel:+33782143111">+33 7 82 14 31 11</a></li>
+            <li><span class="lbl" data-i18n="book.phone">telefon</span><a class="u-link" href="tel:+33782143111">+33 7 82 14 31 11</a></li>
             <li><span class="lbl">instagram</span><a class="u-link" href="https://www.instagram.com/mateusz.amarowicz" rel="noopener" target="_blank">@mateusz.amarowicz</a></li>
           </ul>
-          <p class="contact-loc">Trenuję w klubach w całej Warszawie — po obu stronach Wisły. <span class="mono" style="color:var(--brass); filter:brightness(1.3)">[lista klubów do uzupełnienia]</span></p>
-          <span class="note">certyfikaty i ranking — uzupełnię po 19.06.2026</span>
+          <p class="contact-loc"><span data-i18n="book.loc">Trenuję w klubach w całej Warszawie — po obu stronach Wisły.</span> <span class="mono" style="color:var(--brass); filter:brightness(1.3)" data-i18n="book.clubs">[lista klubów do uzupełnienia]</span></p>
+          <span class="note" data-i18n="book.certnote">certyfikaty i ranking — uzupełnię po 19.06.2026</span>
         </div>
-        <form class="form" id="contact-form" data-reveal style="--d:.12s">
-          <div class="form-row">
-            <div class="field">
-              <label for="f-name">imię</label>
-              <input id="f-name" name="name" type="text" autocomplete="given-name" required>
+
+        <div data-reveal style="--d:.12s">
+          <div class="booking-tabs" role="tablist" aria-label="Sposób rezerwacji / mode de réservation / booking method">
+            <button class="booking-tab" role="tab" id="tab-cal" data-tab="calendar" aria-selected="true" aria-controls="panel-calendar" data-i18n="book.tab.cal">Kalendarz</button>
+            <button class="booking-tab" role="tab" id="tab-form" data-tab="form" aria-selected="false" aria-controls="panel-form" data-i18n="book.tab.form">Napisz wiadomość</button>
+          </div>
+
+          <!-- panel: kalendarz -->
+          <div class="booking-panel cal-card" id="panel-calendar" data-panel="calendar" role="tabpanel" aria-labelledby="tab-cal">
+            <h3 data-i18n="book.cal.title">Wybierz termin online</h3>
+            <p data-i18n="book.cal.text">Otwórz mój kalendarz, wybierz wolny termin i potwierdź — rezerwacja od razu trafia do mojego Google Calendar.</p>
+            <!-- iframe pojawi się tu automatycznie, gdy uzupełnisz BOOKING_URL w skrypcie -->
+            <a class="btn btn-light magnetic" id="cal-cta" href="#rezerwacja"><span data-i18n="book.cal.btn">Otwórz kalendarz rezerwacji</span> <span class="arr" aria-hidden="true">→</span></a>
+            <p class="cal-sync" data-i18n="book.cal.sync">Synchronizacja z Google Calendar — terminy aktualne na żywo.</p>
+            <span class="note" id="cal-setup" data-i18n="book.cal.setup">[do uruchomienia: wklej link do swojego harmonogramu Google — instrukcja w README]</span>
+          </div>
+
+          <!-- panel: formularz -->
+          <form class="booking-panel form" id="contact-form" data-panel="form" role="tabpanel" aria-labelledby="tab-form" hidden>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-name" data-i18n="form.name">imię</label>
+                <input id="f-name" name="name" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="f-email">e-mail</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required>
+              </div>
             </div>
             <div class="field">
-              <label for="f-email">e-mail</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required>
+              <label for="f-level" data-i18n="form.level">poziom</label>
+              <select id="f-level" name="level">
+                <option data-i18n="form.opt1">zaczynam od zera</option>
+                <option data-i18n="form.opt2">gram rekreacyjnie</option>
+                <option data-i18n="form.opt3">gram regularnie, chcę więcej</option>
+                <option data-i18n="form.opt4">przychodzę z tenisa / squasha</option>
+              </select>
             </div>
-          </div>
-          <div class="field">
-            <label for="f-level">poziom</label>
-            <select id="f-level" name="level">
-              <option>zaczynam od zera</option>
-              <option>gram rekreacyjnie</option>
-              <option>gram regularnie, chcę więcej</option>
-              <option>przychodzę z tenisa / squasha</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-msg">wiadomość</label>
-            <textarea id="f-msg" name="msg" placeholder="Czego chcesz się nauczyć? Kiedy masz czas na trening?" required></textarea>
-          </div>
-          <button class="btn btn-light magnetic" type="submit">Wyślij i zarezerwuj <span class="arr" aria-hidden="true">→</span></button>
-          <p class="form-hint">Formularz otworzy twój program pocztowy. Wolisz krócej? Napisz na Instagramie.</p>
-        </form>
+            <div class="field">
+              <label for="f-msg" data-i18n="form.msg">wiadomość</label>
+              <textarea id="f-msg" name="msg" data-i18n-ph="form.msg.ph" placeholder="Czego chcesz się nauczyć? Kiedy masz czas na trening?" required></textarea>
+            </div>
+            <button class="btn btn-light magnetic" type="submit"><span data-i18n="form.btn">Wyślij i zarezerwuj</span> <span class="arr" aria-hidden="true">→</span></button>
+            <p class="form-hint" data-i18n="form.hint">Formularz otworzy twój program pocztowy. Wolisz krócej? Napisz na Instagramie.</p>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -664,7 +760,7 @@ html:not(.motion-ok) .offer-preview{ display:none; }
     <span class="mono">polski · français · english · warszawa</span>
     <a class="u-link" href="https://www.instagram.com/mateusz.amarowicz" rel="noopener" target="_blank">instagram</a>
     <span>© 2026</span>
-    <a class="to-top" href="#start">do góry <span class="arr" aria-hidden="true">↑</span></a>
+    <a class="to-top" href="#start"><span data-i18n="foot.totop">do góry</span> <span class="arr" aria-hidden="true">↑</span></a>
   </div>
 </footer>
 
@@ -672,6 +768,14 @@ html:not(.motion-ok) .offer-preview{ display:none; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
+/* ============================================================
+   GOOGLE CALENDAR — REZERWACJA ONLINE
+   Wklej tutaj swój link do harmonogramu Google (Appointment schedule).
+   Jak go zdobyć: README.md → sekcja „Rezerwacja online (Google Calendar)".
+   Gdy BOOKING_URL jest pusty, przycisk przełącza na formularz.
+   ============================================================ */
+var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/schedules/XXXX"
+
 (function(){
   "use strict";
   var root = document.documentElement;
@@ -679,27 +783,247 @@ html:not(.motion-ok) .offer-preview{ display:none; }
   var libsOK = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
   var preloader = document.querySelector('.preloader');
 
-  /* Awaryjnie: bez bibliotek lub bez ruchu — wszystko widoczne od razu */
-  if (!libsOK || !motionOK) {
-    root.classList.remove('motion-ok');
-    root.classList.add('is-loaded');
-    if (preloader) preloader.style.display = 'none';
+  /* ====================== I18N — PL / FR / EN ====================== */
+  var I18N = {
+    pl: {
+      "doc.title":"Amarowicz Padel Training — trener padla, Warszawa",
+      "a11y.skip":"Przejdź do treści",
+      "nav.cta":"zarezerwuj trening",
+      "hero.kicker":"trener padla — warszawa",
+      "hero.lead":"Jestem Mateusz — od kortów Paryża do Warszawy. Nauczę cię grać w padla po polsku, po francusku albo po angielsku. Sam wciąż gram, więc uczę tego, co naprawdę działa.",
+      "cta.book":"Zarezerwuj trening","cta.about":"Poznaj mnie","cta.story":"Moja historia",
+      "mq.city":"warszawa","mq.book":"zarezerwuj trening","mq.top":"top 3% graczy we Francji","mq.ttf":"technika · taktyka · frajda",
+      "about.role":"trener padla · zawodnik",
+      "about.title":"Cześć, jestem <em>Mateusz</em>",
+      "about.p1":"Urodziłem się w Stanach, dorastałem we Francji — dwanaście lat — a dziś gram i trenuję w Warszawie. Padel złapał mnie w Paryżu i już nie puścił: trzy lata gry zawodowej, setki godzin na korcie i miejsce w <strong>top 3% graczy we Francji</strong>.",
+      "about.p2":"Gram na lewej stronie, tej która kończy punkty — i dokładnie tego uczę: nie tylko jak uderzyć, ale kiedy i po co. Trenuję po polsku, francusku i angielsku, a plan układam pod ciebie, nie pod szablon. Bo padel to dla mnie technika, taktyka, kondycja i czysta frajda z gry.",
+      "about.cap":"to ja — na korcie czuję się jak w domu",
+      "about.photonote":"[zdjęcie tymczasowe — podmień na swoje]",
+      "hist.kicker":"01 — moja historia",
+      "hist.title":"Trzy kraje, trzy języki, <em>jeden kort</em>",
+      "hist.cap":"lewa strona — strona, która kończy punkty",
+      "hist.1.where":"stany zjednoczone","hist.1.h":"Urodzony w USA","hist.1.p":"Tu się urodziłem i stąd mam angielski jak z domu — bo z domu. Sport był u nas zawsze: cokolwiek dało się odbić, odbijałem.",
+      "hist.2.where":"francja — 12 lat","hist.2.h":"Dorastałem we Francji","hist.2.p":"Dwanaście lat życia. Tam dorastałem, tam nauczyłem się francuskiego i tam pierwszy raz wszedłem na kort padlowy. Wystarczyła jedna wymiana.",
+      "hist.3.where":"paryż — gra zawodowa","hist.3.h":"Top 3% graczy we Francji","hist.3.p":"Trzy lata na poziomie zawodowym. Turnieje, sparingi, setki godzin treningu. Gram na lewej stronie — tej, która wymaga zimnej głowy i kończy akcje.",
+      "hist.4.where":"warszawa — dziś","hist.4.h":"Trenuję graczy w Warszawie","hist.4.p":"W całym mieście, w trzech językach. Plan układam pod konkretnego gracza, nie pod szablon. I wciąż gram — bo padel to przede wszystkim frajda.",
+      "stat.born":"miejsce urodzenia","stat.years":"<em>12</em> lat","stat.years.lbl":"życia we Francji","stat.top.lbl":"graczy we Francji","stat.langs":"<em>3</em> języki",
+      "offer.kicker":"02 — treningi","offer.title":"Wybierz swój <em>format</em>",
+      "offer.intro":"Ceny ustalam indywidualnie — zależą od formatu, miejsca i częstotliwości. Każdy trening zaczynamy od tego, jak grasz, a nie od szablonu.",
+      "offer.1.h":"Trening indywidualny 1:1","offer.1.p":"Pełna uwaga na twojej grze. Analiza, korekta, plan na kolejne tygodnie — najszybsza droga do progresu.","offer.1.meta":"60–90 min",
+      "offer.2.h":"Trening grupowy 2–4","offer.2.p":"Mała grupa, dużo grania. Sytuacje meczowe, taktyka i komunikacja w parze.","offer.2.meta":"90 min",
+      "offer.3.h":"Kurs intro od zera","offer.3.p":"Od pierwszego odbicia do pierwszego meczu. Zasady, podstawowe uderzenia, poruszanie się po korcie.","offer.3.meta":"cykl 4 spotkań",
+      "offer.4.h":"Eventy firmowe","offer.4.p":"Padel na integrację — turniej albo luźna rotacja. Prowadzę w trzech językach, format pod grupę.","offer.4.meta":"na zamówienie",
+      "why.kicker":"03 — dlaczego ja","why.title":"Uczę tego, w co sam <em>gram</em>",
+      "why.1.h":"Zawodnik, nie teoretyk","why.1.p":"Wciąż gram i startuję. Rozumiem padla od środka — wiem, co działa na korcie, a co tylko na tablicy.",
+      "why.2.h":"Trzy języki, zero bariery","why.2.p":"Polski, francuski, angielski — trening w twoim języku. W Warszawie pełnej ekspatów to realna różnica.",
+      "why.3.h":"Plan szyty pod ciebie","why.3.p":"Najpierw patrzę, jak grasz. Potem układam plan pod twój cel, poziom i styl — i go pilnuję.",
+      "gal.1":"sprzęt nie gra sam — ale pomaga","gal.2":"wszystko zaczyna się od piłki","gal.3":"kort — najlepsze biuro w mieście",
+      "rev.kicker":"04 — opinie","rev.title":"Co mówią po <em>treningu</em>","rev.note":"[przykładowe opinie — podmienię na prawdziwe]",
+      "rev.1.q":"Po dwóch miesiącach z Mateuszem wygrałam pierwszy turniej klubowy. Konkretna praca nad wolejem i pozycją, zero lania wody.”","rev.1.c":"Ola — gra od roku",
+      "rev.2.q":"Trening po angielsku, realne sytuacje meczowe, zero ściemy. Moja bandeja wreszcie działa — i rozumiem dlaczego.”","rev.2.c":"Tom — ekspat, Londyn → Warszawa",
+      "rev.3.q":"Zaczynałem od zera po czterdziestce. Mateusz rozłożył grę na proste kroki — po kursie intro gram regularnie z kolegami.”","rev.3.c":"Paweł — po kursie intro",
+      "book.kicker":"05 — rezerwacja","book.title":"Zagrajmy. Pierwszy trening <em>umówisz w minutę</em>",
+      "book.intro":"Wybierz termin prosto w kalendarzu albo napisz do mnie — odpowiadam zwykle tego samego dnia, w języku, w którym piszesz.",
+      "book.phone":"telefon","book.loc":"Trenuję w klubach w całej Warszawie — po obu stronach Wisły.","book.clubs":"[lista klubów do uzupełnienia]",
+      "book.certnote":"certyfikaty i ranking — uzupełnię po 19.06.2026",
+      "book.tab.cal":"Kalendarz","book.tab.form":"Napisz wiadomość",
+      "book.cal.title":"Wybierz termin online","book.cal.text":"Otwórz mój kalendarz, wybierz wolny termin i potwierdź — rezerwacja od razu trafia do mojego Google Calendar.",
+      "book.cal.btn":"Otwórz kalendarz rezerwacji","book.cal.sync":"Synchronizacja z Google Calendar — terminy aktualne na żywo.",
+      "book.cal.setup":"[do uruchomienia: wklej link do swojego harmonogramu Google — instrukcja w README]",
+      "form.name":"imię","form.level":"poziom","form.msg":"wiadomość",
+      "form.opt1":"zaczynam od zera","form.opt2":"gram rekreacyjnie","form.opt3":"gram regularnie, chcę więcej","form.opt4":"przychodzę z tenisa / squasha",
+      "form.msg.ph":"Czego chcesz się nauczyć? Kiedy masz czas na trening?","form.btn":"Wyślij i zarezerwuj","form.hint":"Formularz otworzy twój program pocztowy. Wolisz krócej? Napisz na Instagramie.",
+      "foot.totop":"do góry",
+      "mail.subject":"Rezerwacja treningu — "
+    },
+    fr: {
+      "doc.title":"Amarowicz Padel Training — coach de padel, Varsovie",
+      "a11y.skip":"Aller au contenu",
+      "nav.cta":"réserver un cours",
+      "hero.kicker":"coach de padel — varsovie",
+      "hero.lead":"Je suis Mateusz — des courts de Paris à Varsovie. Je t'apprends à jouer au padel en polonais, en français ou en anglais. Je joue toujours moi-même, donc j'enseigne ce qui marche vraiment.",
+      "cta.book":"Réserver un cours","cta.about":"Faire connaissance","cta.story":"Mon parcours",
+      "mq.city":"varsovie","mq.book":"réserver un cours","mq.top":"top 3% des joueurs en France","mq.ttf":"technique · tactique · plaisir",
+      "about.role":"coach de padel · joueur",
+      "about.title":"Salut, moi c'est <em>Mateusz</em>",
+      "about.p1":"Je suis né aux États-Unis, j'ai grandi en France — douze ans — et aujourd'hui je joue et j'entraîne à Varsovie. Le padel m'a attrapé à Paris et ne m'a plus lâché : trois ans de jeu en compétition, des centaines d'heures sur le court et une place dans le <strong>top 3% des joueurs en France</strong>.",
+      "about.p2":"Je joue à gauche, le côté qui conclut les points — et c'est exactement ce que j'enseigne : pas seulement comment frapper, mais quand et pourquoi. J'entraîne en polonais, en français et en anglais, et je construis le plan pour toi, pas pour un modèle. Car le padel, pour moi, c'est la technique, la tactique, le physique et le plaisir pur du jeu.",
+      "about.cap":"c'est moi — sur le court, je suis chez moi",
+      "about.photonote":"[photo provisoire — à remplacer par la tienne]",
+      "hist.kicker":"01 — mon parcours",
+      "hist.title":"Trois pays, trois langues, <em>un seul court</em>",
+      "hist.cap":"le côté gauche — celui qui conclut les points",
+      "hist.1.where":"états-unis","hist.1.h":"Né aux États-Unis","hist.1.p":"C'est là que je suis né, et c'est de là que vient mon anglais — de la maison. Le sport a toujours été là : tout ce qui pouvait se renvoyer, je le renvoyais.",
+      "hist.2.where":"france — 12 ans","hist.2.h":"J'ai grandi en France","hist.2.p":"Douze ans de ma vie. J'y ai grandi, j'y ai appris le français et c'est là que je suis entré sur un court de padel pour la première fois. Un seul échange a suffi.",
+      "hist.3.where":"paris — compétition","hist.3.h":"Top 3% des joueurs en France","hist.3.p":"Trois ans au niveau compétition. Tournois, matchs d'entraînement, des centaines d'heures de travail. Je joue à gauche — le côté qui demande du sang-froid et qui conclut les points.",
+      "hist.4.where":"varsovie — aujourd'hui","hist.4.h":"J'entraîne à Varsovie","hist.4.p":"Dans toute la ville, en trois langues. Je construis le plan pour chaque joueur, pas pour un modèle. Et je joue toujours — parce que le padel, c'est avant tout du plaisir.",
+      "stat.born":"lieu de naissance","stat.years":"<em>12</em> ans","stat.years.lbl":"passées en France","stat.top.lbl":"des joueurs en France","stat.langs":"<em>3</em> langues",
+      "offer.kicker":"02 — les cours","offer.title":"Choisis ton <em>format</em>",
+      "offer.intro":"Les tarifs sont individuels — ils dépendent du format, du lieu et de la fréquence. Chaque cours commence par ta façon de jouer, pas par un modèle.",
+      "offer.1.h":"Cours individuel 1:1","offer.1.p":"Toute l'attention sur ton jeu. Analyse, correction, plan pour les semaines à venir — la voie la plus rapide vers le progrès.","offer.1.meta":"60–90 min",
+      "offer.2.h":"Cours collectif 2–4","offer.2.p":"Petit groupe, beaucoup de jeu. Situations de match, tactique et communication en équipe.","offer.2.meta":"90 min",
+      "offer.3.h":"Cours d'initiation","offer.3.p":"Du premier échange au premier match. Les règles, les coups de base, les déplacements sur le court.","offer.3.meta":"cycle de 4 séances",
+      "offer.4.h":"Événements d'entreprise","offer.4.p":"Le padel pour souder une équipe — tournoi ou rotation libre. J'anime en trois langues, format adapté au groupe.","offer.4.meta":"sur mesure",
+      "why.kicker":"03 — pourquoi moi","why.title":"J'enseigne ce que je <em>joue</em>",
+      "why.1.h":"Joueur, pas théoricien","why.1.p":"Je joue et je compète toujours. Je comprends le padel de l'intérieur — je sais ce qui marche sur le court, et ce qui ne marche que sur le tableau.",
+      "why.2.h":"Trois langues, aucune barrière","why.2.p":"Polonais, français, anglais — l'entraînement dans ta langue. Dans une Varsovie pleine d'expatriés, ça change tout.",
+      "why.3.h":"Un plan sur mesure","why.3.p":"D'abord je regarde comment tu joues. Ensuite je construis un plan selon ton objectif, ton niveau et ton style — et je m'y tiens.",
+      "gal.1":"le matériel ne joue pas tout seul — mais il aide","gal.2":"tout commence par la balle","gal.3":"le court — le meilleur bureau de la ville",
+      "rev.kicker":"04 — avis","rev.title":"Ce qu'on dit après un <em>cours</em>","rev.note":"[avis d'exemple — à remplacer par de vrais]",
+      "rev.1.q":"Après deux mois avec Mateusz, j'ai gagné mon premier tournoi de club. Du travail concret sur la volée et le placement, zéro blabla.”","rev.1.c":"Ola — joue depuis un an",
+      "rev.2.q":"Coaching en anglais, de vraies situations de match, zéro blabla. Ma bandeja fonctionne enfin — et je comprends pourquoi.”","rev.2.c":"Tom — expatrié, Londres → Varsovie",
+      "rev.3.q":"J'ai commencé de zéro à plus de quarante ans. Mateusz a décomposé le jeu en étapes simples — après le cours d'initiation, je joue régulièrement avec mes amis.”","rev.3.c":"Paweł — après le cours d'initiation",
+      "book.kicker":"05 — réservation","book.title":"Jouons. Ton premier cours se <em>réserve en une minute</em>",
+      "book.intro":"Choisis un créneau directement dans le calendrier, ou écris-moi — je réponds en général le jour même, dans la langue de ton message.",
+      "book.phone":"téléphone","book.loc":"J'entraîne dans des clubs dans tout Varsovie — des deux côtés de la Vistule.","book.clubs":"[liste des clubs à compléter]",
+      "book.certnote":"certificats et classement — à compléter après le 19.06.2026",
+      "book.tab.cal":"Calendrier","book.tab.form":"Écrire un message",
+      "book.cal.title":"Choisis ton créneau en ligne","book.cal.text":"Ouvre mon calendrier, choisis un créneau libre et confirme — la réservation arrive directement dans mon Google Agenda.",
+      "book.cal.btn":"Ouvrir le calendrier de réservation","book.cal.sync":"Synchronisé avec Google Agenda — créneaux à jour en temps réel.",
+      "book.cal.setup":"[à activer : colle le lien de ton planning Google — voir le README]",
+      "form.name":"prénom","form.level":"niveau","form.msg":"message",
+      "form.opt1":"je débute","form.opt2":"je joue en loisir","form.opt3":"je joue régulièrement, je veux plus","form.opt4":"je viens du tennis / squash",
+      "form.msg.ph":"Que veux-tu travailler ? Quand es-tu disponible ?","form.btn":"Envoyer et réserver","form.hint":"Le formulaire ouvrira ton client mail. Tu préfères plus court ? Écris sur Instagram.",
+      "foot.totop":"haut de page",
+      "mail.subject":"Réservation de cours — "
+    },
+    en: {
+      "doc.title":"Amarowicz Padel Training — padel coach, Warsaw",
+      "a11y.skip":"Skip to content",
+      "nav.cta":"book a session",
+      "hero.kicker":"padel coach — warsaw",
+      "hero.lead":"I'm Mateusz — from the courts of Paris to Warsaw. I'll teach you padel in Polish, French or English. I still play myself, so I teach what actually works.",
+      "cta.book":"Book a session","cta.about":"Meet me","cta.story":"My story",
+      "mq.city":"warsaw","mq.book":"book a session","mq.top":"top 3% of players in France","mq.ttf":"technique · tactics · fun",
+      "about.role":"padel coach · player",
+      "about.title":"Hi, I'm <em>Mateusz</em>",
+      "about.p1":"I was born in the US, grew up in France — twelve years — and today I play and coach in Warsaw. Padel caught me in Paris and never let go: three years of competitive play, hundreds of hours on court, and a spot in the <strong>top 3% of players in France</strong>.",
+      "about.p2":"I play the left side, the one that finishes points — and that's exactly what I teach: not just how to hit, but when and why. I coach in Polish, French and English, and I build the plan around you, not around a template. Because to me padel is technique, tactics, fitness and the pure fun of the game.",
+      "about.cap":"that's me — on court I feel at home",
+      "about.photonote":"[temporary photo — replace with your own]",
+      "hist.kicker":"01 — my story",
+      "hist.title":"Three countries, three languages, <em>one court</em>",
+      "hist.cap":"the left side — the one that finishes points",
+      "hist.1.where":"united states","hist.1.h":"Born in the US","hist.1.p":"This is where I was born, and where my English comes from — straight from home. Sport was always around: anything that could be hit back, I hit back.",
+      "hist.2.where":"france — 12 years","hist.2.h":"I grew up in France","hist.2.p":"Twelve years of my life. I grew up there, learned French there, and stepped onto a padel court for the first time there. One rally was enough.",
+      "hist.3.where":"paris — competitive play","hist.3.h":"Top 3% of players in France","hist.3.p":"Three years at competitive level. Tournaments, sparring, hundreds of hours of training. I play the left side — the one that takes a cool head and finishes the points.",
+      "hist.4.where":"warsaw — today","hist.4.h":"I coach players in Warsaw","hist.4.p":"Across the whole city, in three languages. I build the plan around each player, not around a template. And I still play — because padel is, above all, fun.",
+      "stat.born":"place of birth","stat.years":"<em>12</em> years","stat.years.lbl":"lived in France","stat.top.lbl":"of players in France","stat.langs":"<em>3</em> languages",
+      "offer.kicker":"02 — sessions","offer.title":"Choose your <em>format</em>",
+      "offer.intro":"Prices are individual — they depend on format, location and frequency. Every session starts from how you play, not from a template.",
+      "offer.1.h":"1:1 private session","offer.1.p":"Full attention on your game. Analysis, correction, a plan for the coming weeks — the fastest route to progress.","offer.1.meta":"60–90 min",
+      "offer.2.h":"Group session 2–4","offer.2.p":"Small group, lots of play. Match situations, tactics, and communication as a pair.","offer.2.meta":"90 min",
+      "offer.3.h":"Intro course from scratch","offer.3.p":"From your first rally to your first match. The rules, the basic strokes, moving around the court.","offer.3.meta":"4-session course",
+      "offer.4.h":"Corporate events","offer.4.p":"Padel for team building — a tournament or a relaxed rotation. I host in three languages, format tailored to the group.","offer.4.meta":"on request",
+      "why.kicker":"03 — why me","why.title":"I teach what I <em>play</em>",
+      "why.1.h":"A player, not a theorist","why.1.p":"I still play and compete. I understand padel from the inside — I know what works on court, and what only works on a whiteboard.",
+      "why.2.h":"Three languages, no barrier","why.2.p":"Polish, French, English — training in your language. In a Warsaw full of expats, that's a real difference.",
+      "why.3.h":"A plan built for you","why.3.p":"First I watch how you play. Then I build a plan around your goal, level and style — and I hold us to it.",
+      "gal.1":"gear doesn't play for you — but it helps","gal.2":"it all starts with the ball","gal.3":"the court — the best office in town",
+      "rev.kicker":"04 — reviews","rev.title":"What they say after a <em>session</em>","rev.note":"[sample reviews — to be replaced with real ones]",
+      "rev.1.q":"After two months with Mateusz I won my first club tournament. Real work on the volley and positioning, zero fluff.”","rev.1.c":"Ola — playing for a year",
+      "rev.2.q":"Coaching in English, real match situations, zero fluff. My bandeja finally works — and I understand why.”","rev.2.c":"Tom — expat, London → Warsaw",
+      "rev.3.q":"I started from scratch in my forties. Mateusz broke the game down into simple steps — after the intro course I play regularly with friends.”","rev.3.c":"Paweł — after the intro course",
+      "book.kicker":"05 — booking","book.title":"Let's play. Your first session is <em>a minute away</em>",
+      "book.intro":"Pick a slot straight from the calendar, or drop me a message — I usually reply the same day, in the language you write in.",
+      "book.phone":"phone","book.loc":"I coach at clubs across Warsaw — on both sides of the Vistula.","book.clubs":"[club list to be added]",
+      "book.certnote":"certificates and ranking — to be added after 19 Jun 2026",
+      "book.tab.cal":"Calendar","book.tab.form":"Send a message",
+      "book.cal.title":"Pick a slot online","book.cal.text":"Open my calendar, pick a free slot and confirm — the booking lands straight in my Google Calendar.",
+      "book.cal.btn":"Open the booking calendar","book.cal.sync":"Synced with Google Calendar — slots updated live.",
+      "book.cal.setup":"[to enable: paste your Google appointment schedule link — see the README]",
+      "form.name":"name","form.level":"level","form.msg":"message",
+      "form.opt1":"starting from scratch","form.opt2":"I play casually","form.opt3":"I play regularly, want more","form.opt4":"coming from tennis / squash",
+      "form.msg.ph":"What do you want to work on? When are you free to train?","form.btn":"Send and book","form.hint":"The form opens your email app. Prefer something quicker? Message me on Instagram.",
+      "foot.totop":"back to top",
+      "mail.subject":"Session booking — "
+    }
+  };
+  var LANGS = ['pl','fr','en'];
+  var currentLang = 'pl';
+
+  function applyLang(lang){
+    if (LANGS.indexOf(lang) < 0) lang = 'pl';
+    currentLang = lang;
+    var dict = I18N[lang];
+    root.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] != null) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      var k = el.getAttribute('data-i18n-ph');
+      if (dict[k] != null) el.setAttribute('placeholder', dict[k]);
+    });
+    if (dict['doc.title']) document.title = dict['doc.title'];
+    document.querySelectorAll('.lang-switch button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    try { localStorage.setItem('ma-lang', lang); } catch(e){}
+    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
   }
 
-  /* ---------- formularz: mailto ---------- */
+  (function initLang(){
+    var saved = null;
+    try { saved = localStorage.getItem('ma-lang'); } catch(e){}
+    var guess = (navigator.language || 'pl').slice(0,2).toLowerCase();
+    applyLang(saved || (LANGS.indexOf(guess) >= 0 ? guess : 'pl'));
+    document.querySelectorAll('.lang-switch button').forEach(function(b){
+      b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); });
+    });
+  })();
+
+  /* ====================== przełącznik kalendarz / formularz ====================== */
+  var tabs = document.querySelectorAll('.booking-tab');
+  var panels = document.querySelectorAll('.booking-panel');
+  function showPanel(name){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-tab') === name ? 'true' : 'false'); });
+    panels.forEach(function(p){ p.hidden = (p.getAttribute('data-panel') !== name); });
+    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ showPanel(t.getAttribute('data-tab')); }); });
+
+  /* ====================== rezerwacja: kalendarz Google ====================== */
+  var calCta   = document.getElementById('cal-cta');
+  var calSetup = document.getElementById('cal-setup');
+  var calCard  = document.getElementById('panel-calendar');
+  if (BOOKING_URL) {
+    if (calSetup) calSetup.style.display = 'none';
+    calCta.href = BOOKING_URL;
+    calCta.target = '_blank';
+    calCta.rel = 'noopener';
+    /* osadzony kalendarz nad przyciskiem */
+    var iframe = document.createElement('iframe');
+    iframe.src = BOOKING_URL;
+    iframe.className = 'cal-embed';
+    iframe.title = 'Kalendarz rezerwacji';
+    iframe.loading = 'lazy';
+    calCard.insertBefore(iframe, calCta);
+  } else {
+    /* brak linku → przycisk przełącza na formularz, żeby nie był ślepy */
+    calCta.addEventListener('click', function(e){ e.preventDefault(); showPanel('form'); document.getElementById('f-name').focus(); });
+  }
+
+  /* ====================== formularz: mailto ====================== */
   var form = document.getElementById('contact-form');
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var d = new FormData(form);
-    var subject = encodeURIComponent('Rezerwacja treningu — ' + d.get('name'));
+    var subject = encodeURIComponent((I18N[currentLang]['mail.subject'] || 'Rezerwacja — ') + d.get('name'));
     var body = encodeURIComponent(
-      'Imię: ' + d.get('name') + '\nE-mail: ' + d.get('email') +
-      '\nPoziom: ' + d.get('level') + '\n\n' + d.get('msg')
+      'Imię / nom / name: ' + d.get('name') + '\nE-mail: ' + d.get('email') +
+      '\nPoziom / niveau / level: ' + d.get('level') + '\n\n' + d.get('msg')
     );
     window.location.href = 'mailto:amarowiczmateusz1@gmail.com?subject=' + subject + '&body=' + body;
   });
 
-  if (!libsOK || !motionOK) return; /* dalej tylko wersja animowana */
+  /* ====================== awaryjnie: bez bibliotek lub bez ruchu ====================== */
+  if (!libsOK || !motionOK) {
+    root.classList.remove('motion-ok');
+    root.classList.add('is-loaded');
+    if (preloader) preloader.style.display = 'none';
+    return;
+  }
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -713,25 +1037,25 @@ html:not(.motion-ok) .offer-preview{ display:none; }
   }
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
     a.addEventListener('click', function(e){
-      var target = document.querySelector(a.getAttribute('href'));
+      var href = a.getAttribute('href');
+      if (href.length < 2) return;
+      var target = document.querySelector(href);
       if (target && lenis) { e.preventDefault(); lenis.scrollTo(target, { offset: -10 }); }
     });
   });
 
-  /* ---------- preloader z licznikiem (pomijany przy kolejnej wizycie w sesji) ---------- */
+  /* ---------- preloader z licznikiem ---------- */
   var introDone = false;
   function finishIntro(){
     if (introDone) return;
     introDone = true;
     root.classList.add('is-loaded');
-    /* twardy bezpiecznik: preloader nigdy nie może zasłaniać strony na stałe */
     setTimeout(function(){ preloader.style.display = 'none'; }, 1200);
   }
-  setTimeout(finishIntro, 2600); /* bezpiecznik */
+  setTimeout(finishIntro, 2600);
 
   var seen = false;
   try { seen = sessionStorage.getItem('ma-preloader') === '1'; } catch(err){}
-
   if (seen) {
     preloader.style.display = 'none';
     setTimeout(finishIntro, 80);
@@ -751,15 +1075,12 @@ html:not(.motion-ok) .offer-preview{ display:none; }
       }, '+=0.1');
   }
 
-  /* ---------- reveale na scroll (IntersectionObserver — niezależne od tickera GSAP) ---------- */
+  /* ---------- reveale na scroll (IntersectionObserver) ---------- */
   var revealEls = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-in');
-          io.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
       });
     }, { rootMargin: '0px 0px -10% 0px' });
     revealEls.forEach(function(el){ io.observe(el); });
@@ -767,7 +1088,7 @@ html:not(.motion-ok) .offer-preview{ display:none; }
     revealEls.forEach(function(el){ el.classList.add('is-in'); });
   }
 
-  /* ---------- parallaksa zdjęć (transform only) ---------- */
+  /* ---------- parallaksa zdjęć ---------- */
   gsap.utils.toArray('[data-parallax]').forEach(function(fig){
     var img = fig.querySelector('img');
     gsap.fromTo(img, { yPercent: -6 }, {
@@ -783,10 +1104,7 @@ html:not(.motion-ok) .offer-preview{ display:none; }
     var xTo = gsap.quickTo(preview, 'x', { duration: 0.45, ease: 'power3.out' });
     var yTo = gsap.quickTo(preview, 'y', { duration: 0.45, ease: 'power3.out' });
     var list = document.getElementById('offer-list');
-    list.addEventListener('mousemove', function(e){
-      xTo(e.clientX + 28);
-      yTo(e.clientY - 100);
-    });
+    list.addEventListener('mousemove', function(e){ xTo(e.clientX + 28); yTo(e.clientY - 100); });
     list.querySelectorAll('.offer-row').forEach(function(row){
       row.addEventListener('mouseenter', function(){
         previewImg.src = row.getAttribute('data-img');
