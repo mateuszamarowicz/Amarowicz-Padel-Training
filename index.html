@@ -92,7 +92,15 @@ html:not(.motion-ok) .preloader{ display:none; }
   position:fixed; top:0; left:0; right:0; z-index:100;
   display:flex; align-items:center; justify-content:space-between;
   padding:1.4rem var(--pad-x);
-  mix-blend-mode:difference; color:#EFEAE0;
+  color:#F1ECE2;
+  transition:background .35s ease, color .35s ease, box-shadow .35s ease, padding .35s ease;
+}
+.site-header.scrolled{
+  background:rgba(241,236,226,.92);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  color:var(--noir);
+  box-shadow:0 1px 0 rgba(21,19,15,.10);
+  padding-top:.95rem; padding-bottom:.95rem;
 }
 .brand{ text-decoration:none; font-family:var(--serif); font-size:1.25rem; }
 .brand sup{ font-family:var(--mono); font-size:.6rem; letter-spacing:.1em; margin-left:.4rem; vertical-align:super; }
@@ -839,6 +847,12 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
   var libsOK = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
   var preloader = document.querySelector('.preloader');
 
+  /* ====================== pasek nagłówka po przewinięciu ====================== */
+  var siteHeader = document.querySelector('.site-header');
+  function onScrollHeader(){ if (siteHeader) siteHeader.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScrollHeader, { passive:true });
+  onScrollHeader();
+
   /* ====================== I18N — PL / FR / EN ====================== */
   var I18N = {
     pl: {
@@ -1127,6 +1141,7 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
   if (typeof Lenis !== 'undefined') {
     lenis = new Lenis();
     lenis.on('scroll', ScrollTrigger.update);
+    lenis.on('scroll', onScrollHeader);
     gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
   }
