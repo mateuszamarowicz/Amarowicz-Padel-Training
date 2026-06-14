@@ -96,7 +96,12 @@ html:not(.motion-ok) .preloader{ display:none; }
 }
 .brand{ text-decoration:none; font-family:var(--serif); font-size:1.25rem; }
 .brand sup{ font-family:var(--mono); font-size:.6rem; letter-spacing:.1em; margin-left:.4rem; vertical-align:super; }
-.site-nav{ display:flex; align-items:baseline; gap:2rem; }
+.nav-desktop{ display:flex; gap:1.7rem; }
+.nav-desktop a{ font-size:.95rem; color:inherit; opacity:.85; }
+.nav-desktop a:hover{ opacity:1; }
+.nav-desktop a.active{ opacity:1; }
+.nav-desktop a.active::after{ transform:scaleX(1); transform-origin:left; }
+.header-actions{ display:flex; align-items:center; gap:1.5rem; }
 .nav-cta{ text-decoration:none; font-weight:500; font-size:.95rem; }
 .lang-switch{ display:flex; gap:1rem; }
 .lang-switch button{
@@ -107,12 +112,36 @@ html:not(.motion-ok) .preloader{ display:none; }
 }
 .lang-switch button:hover{ opacity:1; }
 .lang-switch button[aria-pressed="true"]{ opacity:1; border-bottom-color:currentColor; }
-@media (max-width:36rem){
-  .nav-cta{ display:none; }
-  .brand sup{ display:none; }
-  .lang-switch{ gap:.8rem; }
-  .lang-switch button{ font-size:.7rem; }
+
+/* hamburger (mobile) */
+.menu-toggle{ display:none; width:1.9rem; height:1.05rem; position:relative; background:none; border:0; padding:0; cursor:pointer; color:inherit; }
+.menu-toggle span{ position:absolute; left:0; right:0; height:2px; background:currentColor; transition:transform .3s var(--ease), opacity .3s ease; }
+.menu-toggle span:nth-child(1){ top:0; }
+.menu-toggle span:nth-child(2){ bottom:0; }
+
+/* menu mobilne — pełny ekran */
+.mobile-menu{
+  position:fixed; inset:0; z-index:200; background:var(--noir); color:var(--ivory);
+  display:flex; flex-direction:column; justify-content:center; gap:2.5rem; padding:var(--pad-x);
+  opacity:0; visibility:hidden; transform:translateY(-10px);
+  transition:opacity .4s var(--ease), transform .4s var(--ease), visibility .4s;
 }
+.mobile-menu.open{ opacity:1; visibility:visible; transform:none; }
+.menu-close{ position:absolute; top:1.25rem; right:var(--pad-x); background:none; border:0; color:inherit; font-size:1.9rem; line-height:1; cursor:pointer; }
+.mobile-nav{ display:flex; flex-direction:column; gap:1.25rem; }
+.mobile-nav a{ font-family:var(--serif); font-size:clamp(2rem,9vw,2.8rem); line-height:1; text-decoration:none; }
+.mobile-nav a.mobile-cta{ color:var(--brass); }
+.lang-switch--mobile{ gap:1.6rem; }
+.lang-switch--mobile button{ font-size:1rem; }
+
+@media (max-width:56rem){
+  .nav-desktop{ display:none; }
+  .header-actions > .lang-switch{ display:none; }
+  .nav-cta{ display:none; }
+  .menu-toggle{ display:block; }
+}
+@media (min-width:56.0625rem){ .mobile-menu{ display:none; } }
+@media (max-width:30rem){ .brand sup{ display:none; } }
 
 /* podkreślenia linków */
 .u-link{ position:relative; text-decoration:none; }
@@ -422,15 +451,42 @@ html:not(.motion-ok) .offer-preview{ display:none; }
 
 <header class="site-header">
   <a class="brand" href="#start">Amarowicz<sup>padel training</sup></a>
-  <nav class="site-nav" aria-label="Nawigacja / navigation">
-    <div class="lang-switch" role="group" aria-label="Język strony / langue / language">
+
+  <nav class="nav-desktop" aria-label="Sekcje / sections / sections">
+    <a class="u-link" href="#o-mnie" data-i18n="menu.about">o mnie</a>
+    <a class="u-link" href="#historia" data-i18n="menu.story">historia</a>
+    <a class="u-link" href="#oferta" data-i18n="menu.offer">treningi</a>
+    <a class="u-link" href="#opinie" data-i18n="menu.reviews">opinie</a>
+  </nav>
+
+  <div class="header-actions">
+    <div class="lang-switch" role="group" aria-label="Język / langue / language">
       <button type="button" data-lang="pl" aria-pressed="true">polski</button>
       <button type="button" data-lang="fr" aria-pressed="false">français</button>
       <button type="button" data-lang="en" aria-pressed="false">english</button>
     </div>
     <a class="nav-cta u-link" href="#rezerwacja" data-i18n="nav.cta">zarezerwuj trening</a>
-  </nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </div>
 </header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <button class="menu-close" type="button" aria-label="Zamknij / fermer / close">&times;</button>
+  <nav class="mobile-nav" aria-label="Menu">
+    <a href="#o-mnie" data-i18n="menu.about">o mnie</a>
+    <a href="#historia" data-i18n="menu.story">historia</a>
+    <a href="#oferta" data-i18n="menu.offer">treningi</a>
+    <a href="#opinie" data-i18n="menu.reviews">opinie</a>
+    <a href="#rezerwacja" class="mobile-cta" data-i18n="cta.book">Zarezerwuj trening</a>
+  </nav>
+  <div class="lang-switch lang-switch--mobile" role="group" aria-label="Język / langue / language">
+    <button type="button" data-lang="pl" aria-pressed="true">polski</button>
+    <button type="button" data-lang="fr" aria-pressed="false">français</button>
+    <button type="button" data-lang="en" aria-pressed="false">english</button>
+  </div>
+</div>
 
 <main id="main">
 
@@ -789,6 +845,7 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
       "doc.title":"Amarowicz Padel Training — trener padla, Warszawa",
       "a11y.skip":"Przejdź do treści",
       "nav.cta":"zarezerwuj trening",
+      "menu.about":"o mnie","menu.story":"historia","menu.offer":"treningi","menu.reviews":"opinie",
       "hero.kicker":"trener padla — warszawa",
       "hero.lead":"Jestem Mateusz — od kortów Paryża do Warszawy. Nauczę cię grać w padla po polsku, po francusku albo po angielsku. Sam wciąż gram, więc uczę tego, co naprawdę działa.",
       "cta.book":"Zarezerwuj trening","cta.about":"Poznaj mnie","cta.story":"Moja historia",
@@ -840,6 +897,7 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
       "doc.title":"Amarowicz Padel Training — coach de padel, Varsovie",
       "a11y.skip":"Aller au contenu",
       "nav.cta":"réserver un cours",
+      "menu.about":"à propos","menu.story":"parcours","menu.offer":"les cours","menu.reviews":"avis",
       "hero.kicker":"coach de padel — varsovie",
       "hero.lead":"Je suis Mateusz — des courts de Paris à Varsovie. Je t'apprends à jouer au padel en polonais, en français ou en anglais. Je joue toujours moi-même, donc j'enseigne ce qui marche vraiment.",
       "cta.book":"Réserver un cours","cta.about":"Faire connaissance","cta.story":"Mon parcours",
@@ -891,6 +949,7 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
       "doc.title":"Amarowicz Padel Training — padel coach, Warsaw",
       "a11y.skip":"Skip to content",
       "nav.cta":"book a session",
+      "menu.about":"about","menu.story":"story","menu.offer":"sessions","menu.reviews":"reviews",
       "hero.kicker":"padel coach — warsaw",
       "hero.lead":"I'm Mateusz — from the courts of Paris to Warsaw. I'll teach you padel in Polish, French or English. I still play myself, so I teach what actually works.",
       "cta.book":"Book a session","cta.about":"Meet me","cta.story":"My story",
@@ -1017,6 +1076,42 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
     window.location.href = 'mailto:amarowiczmateusz1@gmail.com?subject=' + subject + '&body=' + body;
   });
 
+  /* ====================== menu mobilne ====================== */
+  var menuToggle = document.querySelector('.menu-toggle');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var menuClose  = document.querySelector('.menu-close');
+  function setMenu(open){
+    if (!mobileMenu) return;
+    mobileMenu.classList.toggle('open', open);
+    mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (menuToggle) menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', function(){ setMenu(true); });
+    if (menuClose) menuClose.addEventListener('click', function(){ setMenu(false); });
+    mobileMenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+  }
+
+  /* ====================== podświetlenie aktywnej sekcji w menu ====================== */
+  var spyLinks = document.querySelectorAll('.nav-desktop a');
+  if ('IntersectionObserver' in window && spyLinks.length) {
+    var spyMap = [];
+    spyLinks.forEach(function(a){
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t) spyMap.push({ a:a, el:t });
+    });
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var m = spyMap.find(function(x){ return x.el === e.target; });
+        if (m){ spyLinks.forEach(function(l){ l.classList.remove('active'); }); m.a.classList.add('active'); }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    spyMap.forEach(function(x){ spy.observe(x.el); });
+  }
+
   /* ====================== awaryjnie: bez bibliotek lub bez ruchu ====================== */
   if (!libsOK || !motionOK) {
     root.classList.remove('motion-ok');
@@ -1040,7 +1135,7 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
       var href = a.getAttribute('href');
       if (href.length < 2) return;
       var target = document.querySelector(href);
-      if (target && lenis) { e.preventDefault(); lenis.scrollTo(target, { offset: -10 }); }
+      if (target && lenis) { e.preventDefault(); lenis.scrollTo(target, { offset: -72 }); }
     });
   });
 
