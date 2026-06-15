@@ -6,3 +6,6 @@ Media/*.MOV
 Media/*.png
 Media/*.PNG
 Media/Hero compressed.mp4
+
+# macOS
+.DS_Store
