@@ -454,7 +454,11 @@ html:not(.motion-ok) .offer-preview{ display:none; }
 /* karta kalendarza */
 .cal-card h3{ font-size:clamp(1.5rem,3vw,2.1rem); line-height:1.1; margin-bottom:1rem; }
 .cal-card p{ color:var(--mute-d); max-width:42ch; margin-bottom:1.8rem; }
-.cal-embed{ width:100%; border:1px solid rgba(241,236,226,.2); border-radius:.75rem; min-height:34rem; margin-bottom:1.2rem; }
+.cal-embed{ width:100%; border:1px solid rgba(241,236,226,.2); border-radius:.75rem; min-height:34rem; margin-bottom:1.2rem; overflow:hidden; }
+/* Calendly inline: jawna wysokosc + iframe wypelnia kontener */
+.calendly-inline-widget.cal-embed{ height:46rem; min-height:46rem; }
+.calendly-inline-widget.cal-embed iframe{ height:100% !important; width:100% !important; border:0; }
+@media (max-width:48rem){ .calendly-inline-widget.cal-embed{ height:40rem; min-height:40rem; } }
 .cal-sync{ display:flex; align-items:center; gap:.55rem; font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; color:var(--mute-d); margin-top:1.2rem; }
 .cal-sync::before{ content:""; width:.5rem; height:.5rem; border-radius:50%; background:#7FB39B; box-shadow:0 0 0 3px rgba(127,179,155,.18); }
 
@@ -891,7 +895,7 @@ html:not(.motion-ok) .offer-preview{ display:none; }
    Jak go zdobyć: README.md → sekcja „Rezerwacja online (Google Calendar)".
    Gdy BOOKING_URL jest pusty, przycisk przełącza na formularz.
    ============================================================ */
-var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/schedules/XXXX"
+var BOOKING_URL = "https://calendly.com/amarowiczmateusz1/30min"; // Calendly (synchronizacja z Google Calendar)
 
 (function(){
   "use strict";
