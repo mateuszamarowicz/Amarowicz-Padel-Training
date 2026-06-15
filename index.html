@@ -1118,13 +1118,25 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
     calCta.href = BOOKING_URL;
     calCta.target = '_blank';
     calCta.rel = 'noopener';
-    /* osadzony kalendarz nad przyciskiem */
-    var iframe = document.createElement('iframe');
-    iframe.src = BOOKING_URL;
-    iframe.className = 'cal-embed';
-    iframe.title = 'Kalendarz rezerwacji';
-    iframe.loading = 'lazy';
-    calCard.insertBefore(iframe, calCta);
+    if (/calendly\.com/.test(BOOKING_URL)) {
+      /* oficjalny widget inline Calendly (ladniejszy niz surowy iframe) */
+      var cw = document.createElement('div');
+      cw.className = 'calendly-inline-widget cal-embed';
+      cw.setAttribute('data-url', BOOKING_URL + (BOOKING_URL.indexOf('?') > -1 ? '&' : '?') + 'hide_gdpr_banner=1');
+      calCard.insertBefore(cw, calCta);
+      var cs = document.createElement('script');
+      cs.src = 'https://assets.calendly.com/assets/external/widget.js';
+      cs.async = true;
+      document.body.appendChild(cs);
+    } else {
+      /* uniwersalny fallback: zwykly iframe (np. harmonogram Google) */
+      var iframe = document.createElement('iframe');
+      iframe.src = BOOKING_URL;
+      iframe.className = 'cal-embed';
+      iframe.title = 'Kalendarz rezerwacji';
+      iframe.loading = 'lazy';
+      calCard.insertBefore(iframe, calCta);
+    }
   } else {
     /* brak linku → przycisk przełącza na formularz, żeby nie był ślepy */
     calCta.addEventListener('click', function(e){ e.preventDefault(); showPanel('form'); document.getElementById('f-name').focus(); });
