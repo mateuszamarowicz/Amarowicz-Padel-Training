@@ -114,7 +114,9 @@ html:not(.motion-ok) .preloader{ display:none; }
 .nav-desktop a.active{ opacity:1; }
 .nav-desktop a.active::after{ transform:scaleX(1); transform-origin:left; }
 .header-actions{ display:flex; align-items:center; gap:1.5rem; }
-.nav-cta{ text-decoration:none; font-weight:500; font-size:.95rem; }
+.nav-cta{ text-decoration:none; font-weight:600; font-size:.9rem; background:var(--brass); color:#fff; padding:.6rem 1.15rem; transition:background .3s ease, transform .3s var(--ease); }
+.nav-cta:hover{ background:var(--brass-h); color:#fff; }
+.nav-cta::after{ display:none !important; }
 .lang-switch{ display:flex; gap:1rem; }
 .lang-switch button{
   background:none; border:0; cursor:pointer; color:inherit;
@@ -1323,16 +1325,18 @@ var BOOKING_URL = "https://calendly.com/amarowiczmateusz1/30min"; // Calendly (s
     var xTo = gsap.quickTo(preview, 'x', { duration: 0.45, ease: 'power3.out' });
     var yTo = gsap.quickTo(preview, 'y', { duration: 0.45, ease: 'power3.out' });
     var list = document.getElementById('offer-list');
+    function hidePreview(){ gsap.to(preview, { autoAlpha: 0, scale: 0.85, duration: 0.25, ease: 'power3.in' }); }
     list.addEventListener('mousemove', function(e){ xTo(e.clientX + 28); yTo(e.clientY - 100); });
+    list.addEventListener('mouseleave', hidePreview);
     list.querySelectorAll('.offer-row').forEach(function(row){
       row.addEventListener('mouseenter', function(){
         previewImg.src = row.getAttribute('data-img');
         gsap.to(preview, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'power3.out' });
       });
-      row.addEventListener('mouseleave', function(){
-        gsap.to(preview, { autoAlpha: 0, scale: 0.85, duration: 0.3, ease: 'power3.in' });
-      });
     });
+    /* fix: chowaj podglad przy scrollu (zeby nie "wisial" na innych sekcjach) */
+    window.addEventListener('scroll', hidePreview, { passive: true });
+    if (lenis) lenis.on('scroll', hidePreview);
   }
 
   /* ---------- magnetyczne CTA ---------- */
