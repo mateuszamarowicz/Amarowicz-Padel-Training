@@ -2,3 +2,7 @@ _kopia-zapasowa/
 # surowe wideo (za ciezkie na web/GitHub) - na zywo uzywamy skompresowanego Media/hero.mp4
 Media/*.mov
 Media/*.MOV
+# ciezkie zrodla (uzywamy zoptymalizowanych .jpg) i surowy eksport wideo
+Media/*.png
+Media/*.PNG
+Media/Hero compressed.mp4
