@@ -9,6 +9,8 @@
 <meta property="og:title" content="Amarowicz Padel Training, trener padla, Warszawa">
 <meta property="og:description" content="Od kortów Paryża do Warszawy. Treningi padla po polsku, po francusku i po angielsku.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1709587824751-dd30420f5cf3?w=1200&q=80&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -197,7 +199,13 @@ html:not(.motion-ok) .preloader{ display:none; }
 }
 .hero-bg::after{
   content:""; position:absolute; inset:0;
-  background:linear-gradient(180deg, rgba(21,19,15,.42) 0%, rgba(21,19,15,.18) 45%, rgba(21,19,15,.78) 100%);
+  background:linear-gradient(180deg, rgba(9,22,32,.55) 0%, rgba(9,22,32,.12) 38%, rgba(9,22,32,.90) 100%);
+}
+/* art-direction: jednolity chlodny grade + akcent kobaltu na zdjeciu hero */
+.hero-bg img{ filter:saturate(.82) contrast(1.06) brightness(.96); }
+.hero-bg::before{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:var(--brass); mix-blend-mode:soft-light; opacity:.32;
 }
 .motion-ok .hero-bg img{ transform:scale(1.14); transition:transform 2.4s var(--ease) .2s; }
 .motion-ok.is-loaded .hero-bg img{ transform:scale(1); }
@@ -277,14 +285,19 @@ h2 em{ color:var(--brass); }
 }
 .motion-ok .img-reveal.is-in{ clip-path:inset(0 0 0 0); }
 
-/* zdjęcia z parallaksą */
-.ph{ position:relative; overflow:hidden; }
-.ph img{ width:100%; height:115%; object-fit:cover; position:relative; top:-7.5%; will-change:transform; }
+/* zdjęcia z parallaksą + jednolita art-direkcja (grade + teinta kobaltu) */
+.ph{ position:relative; overflow:hidden; background:var(--noir); }
+.ph img{ width:100%; height:115%; object-fit:cover; position:relative; top:-7.5%; will-change:transform; filter:saturate(.8) contrast(1.06) brightness(.97); }
 html:not(.motion-ok) .ph img{ height:100%; top:0; }
+.ph::after{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(160deg, rgba(29,91,214,.34), rgba(9,22,32,.20));
+  mix-blend-mode:soft-light;
+}
 .ph figcaption{
   position:absolute; left:1rem; bottom:1rem; z-index:2;
   font-family:var(--mono); font-size:.72rem; letter-spacing:.07em;
-  color:var(--ivory); background:rgba(21,19,15,.55); padding:.35rem .7rem;
+  color:var(--ivory); background:rgba(9,22,32,.62); padding:.35rem .7rem;
 }
 
 /* ============ o mnie ============ */
