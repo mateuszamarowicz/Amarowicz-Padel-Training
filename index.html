@@ -546,13 +546,13 @@ html:not(.motion-ok) .offer-preview{ display:none; }
   <div class="header-actions">
     <div class="lang-dd">
       <button class="lang-dd-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Język / langue / language">
-        <span class="lang-current">polski</span>
+        <span class="lang-current">🇵🇱 polski</span>
         <span class="lang-dd-caret" aria-hidden="true">▾</span>
       </button>
       <div class="lang-dd-menu" role="menu">
-        <button type="button" data-lang="pl" aria-pressed="true" role="menuitem">polski</button>
-        <button type="button" data-lang="fr" aria-pressed="false" role="menuitem">français</button>
-        <button type="button" data-lang="en" aria-pressed="false" role="menuitem">english</button>
+        <button type="button" data-lang="pl" aria-pressed="true" role="menuitem">🇵🇱 polski</button>
+        <button type="button" data-lang="fr" aria-pressed="false" role="menuitem">🇫🇷 français</button>
+        <button type="button" data-lang="en" aria-pressed="false" role="menuitem">🇬🇧 english</button>
       </div>
     </div>
     <a class="nav-cta u-link" href="#rezerwacja" data-i18n="nav.cta">zarezerwuj trening</a>
@@ -572,9 +572,9 @@ html:not(.motion-ok) .offer-preview{ display:none; }
     <a href="#rezerwacja" class="mobile-cta" data-i18n="cta.book">Zarezerwuj trening</a>
   </nav>
   <div class="lang-switch lang-switch--mobile" role="group" aria-label="Język / langue / language">
-    <button type="button" data-lang="pl" aria-pressed="true">polski</button>
-    <button type="button" data-lang="fr" aria-pressed="false">français</button>
-    <button type="button" data-lang="en" aria-pressed="false">english</button>
+    <button type="button" data-lang="pl" aria-pressed="true">🇵🇱 polski</button>
+    <button type="button" data-lang="fr" aria-pressed="false">🇫🇷 français</button>
+    <button type="button" data-lang="en" aria-pressed="false">🇬🇧 english</button>
   </div>
 </div>
 
@@ -1130,7 +1130,7 @@ var BOOKING_URL = "https://calendly.com/amarowiczmateusz1/30min"; // Calendly (s
     document.querySelectorAll('.lang-switch button, .lang-dd-menu button').forEach(function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
     });
-    var NAMES = { pl:'polski', fr:'français', en:'english' };
+    var NAMES = { pl:'🇵🇱 polski', fr:'🇫🇷 français', en:'🇬🇧 english' };
     document.querySelectorAll('.lang-current').forEach(function(el){ el.textContent = NAMES[lang] || lang; });
     try { localStorage.setItem('ma-lang', lang); } catch(e){}
     if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
