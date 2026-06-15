@@ -394,11 +394,24 @@ html:not(.motion-ok) .offer-preview{ display:none; }
 .why-col p{ color:var(--mute-l); font-size:.97rem; }
 
 /* ============ galeria ============ */
-.gallery{ display:grid; gap:1rem; grid-template-columns:1fr; }
-@media (min-width:48rem){ .gallery{ grid-template-columns:1.2fr .8fr 1fr; } }
-.gallery .ph{ aspect-ratio:4/5; }
-.gallery .ph:nth-child(2){ aspect-ratio:3/4; margin-top:clamp(0rem,6vw,4rem); }
-.gallery .ph:nth-child(3){ aspect-ratio:4/5; margin-top:clamp(0rem,3vw,2rem); }
+/* ============ panorama (poziomy scroll przypiety) ============ */
+.pan-section{ position:relative; }
+.pan-wrap{
+  overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
+  scroll-snap-type:x mandatory; padding-block:clamp(3rem,7vw,6rem);
+}
+.pan-wrap::-webkit-scrollbar{ display:none; }
+.pan-wrap{ scrollbar-width:none; }
+.pan-wrap.pinned{ overflow:hidden; height:100svh; padding-block:0; display:flex; align-items:center; }
+.pan-track{
+  display:flex; gap:clamp(1rem,2vw,1.6rem); align-items:center;
+  padding-inline:var(--pad-x); width:max-content; will-change:transform;
+}
+.pan-lead{ flex:0 0 auto; width:min(28rem,72vw); padding-right:clamp(1rem,3vw,3rem); scroll-snap-align:center; }
+.pan-lead h2{ font-size:clamp(2.6rem,6vw,5rem); }
+.pan-card{ flex:0 0 auto; width:clamp(17rem,28vw,25rem); aspect-ratio:4/5; scroll-snap-align:center; }
+.pan-card--tall{ aspect-ratio:3/4; width:clamp(15rem,24vw,22rem); }
+.pan-card img{ height:100%; top:0; }
 
 /* ============ opinie ============ */
 .quotes{ list-style:none; display:grid; gap:clamp(2rem,4vw,3rem); grid-template-columns:1fr; }
@@ -732,20 +745,31 @@ html:not(.motion-ok) .offer-preview{ display:none; }
   </section>
 
   <!-- ============ galeria ============ -->
-  <section class="section section-ivory2" aria-label="Padel w kadrach / le padel en images / padel in frames" style="padding-block:clamp(3rem,7vw,6rem)">
-    <div class="container">
-      <div class="gallery">
-        <figure class="ph img-reveal" data-reveal data-parallax>
+  <section class="pan-section section-ivory2" id="kadry" aria-label="Padel w kadrach / le padel en images / padel in frames">
+    <div class="pan-wrap">
+      <div class="pan-track">
+        <div class="pan-lead">
+          <h2 data-i18n="gal.title">Na <em>korcie</em></h2>
+        </div>
+        <figure class="ph pan-card">
           <img src="https://images.unsplash.com/photo-1646649853703-7645147474ba?w=1200&q=80&auto=format&fit=crop" alt="Dwie rakiety do padla i piłki na niebieskiej nawierzchni kortu" loading="lazy">
           <figcaption data-i18n="gal.1">sprzęt nie gra sam, ale pomaga</figcaption>
         </figure>
-        <figure class="ph img-reveal" data-reveal data-parallax style="--d:.1s">
+        <figure class="ph pan-card">
+          <img src="https://images.unsplash.com/photo-1709587825415-814c2d7cfce7?w=1200&q=80&auto=format&fit=crop" alt="Kort do padla z siatką i szklanymi ścianami" loading="lazy">
+          <figcaption data-i18n="gal.3">kort, najlepsze biuro w mieście</figcaption>
+        </figure>
+        <figure class="ph pan-card pan-card--tall">
+          <img src="https://images.unsplash.com/photo-1646651105426-e8c8ee9badde?w=1100&q=80&auto=format&fit=crop" alt="Zawodnik padla sięgający po piłkę nad głową" loading="lazy">
+          <figcaption data-i18n="gal.4">szkło, siatka, gra</figcaption>
+        </figure>
+        <figure class="ph pan-card">
           <img src="https://images.unsplash.com/photo-1574379989050-bfd9e1a8a543?w=900&q=80&auto=format&fit=crop" alt="Piłka do padla rzucająca cień na zielonej nawierzchni" loading="lazy">
           <figcaption data-i18n="gal.2">wszystko zaczyna się od piłki</figcaption>
         </figure>
-        <figure class="ph img-reveal" data-reveal data-parallax style="--d:.2s">
-          <img src="https://images.unsplash.com/photo-1709587825415-814c2d7cfce7?w=1200&q=80&auto=format&fit=crop" alt="Kort do padla z siatką i szklanymi ścianami" loading="lazy">
-          <figcaption data-i18n="gal.3">kort, najlepsze biuro w mieście</figcaption>
+        <figure class="ph pan-card pan-card--tall">
+          <img src="https://images.unsplash.com/photo-1646649852033-7e0f3d679f8b?w=1100&q=80&auto=format&fit=crop" alt="Gracze padla na korcie" loading="lazy">
+          <figcaption data-i18n="gal.5">twój pierwszy mecz bliżej niż myślisz</figcaption>
         </figure>
       </div>
     </div>
@@ -917,7 +941,7 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
       "why.1.h":"Zawodnik, nie teoretyk","why.1.p":"Wciąż gram i startuję. Rozumiem padla od środka, wiem, co działa na korcie, a co tylko na tablicy.",
       "why.2.h":"Trzy języki, zero bariery","why.2.p":"Polski, francuski, angielski, trening w twoim języku. W Warszawie pełnej ekspatów to realna różnica.",
       "why.3.h":"Plan szyty pod ciebie","why.3.p":"Najpierw patrzę, jak grasz. Potem układam plan pod twój cel, poziom i styl, i go pilnuję.",
-      "gal.1":"sprzęt nie gra sam, ale pomaga","gal.2":"wszystko zaczyna się od piłki","gal.3":"kort, najlepsze biuro w mieście",
+      "gal.title":"Na <em>korcie</em>","gal.1":"sprzęt nie gra sam, ale pomaga","gal.2":"wszystko zaczyna się od piłki","gal.3":"kort, najlepsze biuro w mieście","gal.4":"szkło, siatka, gra","gal.5":"twój pierwszy mecz bliżej niż myślisz",
       "rev.kicker":"opinie","rev.title":"Co mówią po <em>treningu</em>","rev.note":"[przykładowe opinie, podmienię na prawdziwe]",
       "rev.1.q":"Po dwóch miesiącach z Mateuszem wygrałam pierwszy turniej klubowy. Konkretna praca nad wolejem i pozycją, zero lania wody.”","rev.1.c":"Ola, gra od roku",
       "rev.2.q":"Trening po angielsku, realne sytuacje meczowe, zero ściemy. Moja bandeja wreszcie działa, i rozumiem dlaczego.”","rev.2.c":"Tom, ekspat, Londyn → Warszawa",
@@ -969,7 +993,7 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
       "why.1.h":"Joueur, pas théoricien","why.1.p":"Je joue et je compète toujours. Je comprends le padel de l'intérieur, je sais ce qui marche sur le court, et ce qui ne marche que sur le tableau.",
       "why.2.h":"Trois langues, aucune barrière","why.2.p":"Polonais, français, anglais, l'entraînement dans ta langue. Dans une Varsovie pleine d'expatriés, ça change tout.",
       "why.3.h":"Un plan sur mesure","why.3.p":"D'abord je regarde comment tu joues. Ensuite je construis un plan selon ton objectif, ton niveau et ton style, et je m'y tiens.",
-      "gal.1":"le matériel ne joue pas tout seul, mais il aide","gal.2":"tout commence par la balle","gal.3":"le court, le meilleur bureau de la ville",
+      "gal.title":"Sur le <em>court</em>","gal.1":"le matériel ne joue pas tout seul, mais il aide","gal.2":"tout commence par la balle","gal.3":"le court, le meilleur bureau de la ville","gal.4":"verre, grille, jeu","gal.5":"ton premier match plus proche que tu crois",
       "rev.kicker":"avis","rev.title":"Ce qu'on dit après un <em>cours</em>","rev.note":"[avis d'exemple, à remplacer par de vrais]",
       "rev.1.q":"Après deux mois avec Mateusz, j'ai gagné mon premier tournoi de club. Du travail concret sur la volée et le placement, zéro blabla.”","rev.1.c":"Ola, joue depuis un an",
       "rev.2.q":"Coaching en anglais, de vraies situations de match, zéro blabla. Ma bandeja fonctionne enfin, et je comprends pourquoi.”","rev.2.c":"Tom, expatrié, Londres → Varsovie",
@@ -1021,7 +1045,7 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
       "why.1.h":"A player, not a theorist","why.1.p":"I still play and compete. I understand padel from the inside, I know what works on court, and what only works on a whiteboard.",
       "why.2.h":"Three languages, no barrier","why.2.p":"Polish, French, English, training in your language. In a Warsaw full of expats, that's a real difference.",
       "why.3.h":"A plan built for you","why.3.p":"First I watch how you play. Then I build a plan around your goal, level and style, and I hold us to it.",
-      "gal.1":"gear doesn't play for you, but it helps","gal.2":"it all starts with the ball","gal.3":"the court, the best office in town",
+      "gal.title":"On <em>court</em>","gal.1":"gear doesn't play for you, but it helps","gal.2":"it all starts with the ball","gal.3":"the court, the best office in town","gal.4":"glass, mesh, game","gal.5":"your first match is closer than you think",
       "rev.kicker":"reviews","rev.title":"What they say after a <em>session</em>","rev.note":"[sample reviews, to be replaced with real ones]",
       "rev.1.q":"After two months with Mateusz I won my first club tournament. Real work on the volley and positioning, zero fluff.”","rev.1.c":"Ola, playing for a year",
       "rev.2.q":"Coaching in English, real match situations, zero fluff. My bandeja finally works, and I understand why.”","rev.2.c":"Tom, expat, London → Warsaw",
@@ -1251,6 +1275,30 @@ var BOOKING_URL = ""; // np. "https://calendar.google.com/calendar/appointments/
       }
     });
   });
+
+  /* ---------- panorama: poziomy scroll przypiety (efekt "wow", tylko desktop) ---------- */
+  var panWrap = document.querySelector('.pan-wrap');
+  var panTrack = document.querySelector('.pan-track');
+  if (panWrap && panTrack && window.matchMedia('(min-width: 64rem)').matches) {
+    panWrap.classList.add('pinned');
+    /* obrazy panoramy poza ekranem (przesuwane transformem) - wymus zaladowanie */
+    panTrack.querySelectorAll('img[loading="lazy"]').forEach(function(img){
+      img.loading = 'eager';
+      if (!img.complete) { var s = img.src; img.src = ''; img.src = s; }
+    });
+    gsap.to(panTrack, {
+      x: function(){ return -(panTrack.scrollWidth - window.innerWidth + 32); },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: panWrap,
+        start: 'top top',
+        end: function(){ return '+=' + (panTrack.scrollWidth - window.innerWidth + 200); },
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true
+      }
+    });
+  }
 
   /* ---------- pływający podgląd zdjęcia przy ofercie ---------- */
   var preview = document.querySelector('.offer-preview');
