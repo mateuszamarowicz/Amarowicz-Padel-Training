@@ -6,6 +6,7 @@
 <title>Amarowicz Padel Training, trener padla, Warszawa</title>
 <meta name="description" content="Trener padla w Warszawie. Urodzony w USA, 12 lat we Francji, top 3% graczy we Francji. Treningi po polsku, francusku i angielsku. Zarezerwuj trening.">
 <meta name="theme-color" content="#0C1E2B">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:title" content="Amarowicz Padel Training, trener padla, Warszawa">
 <meta property="og:description" content="Od kortów Paryża do Warszawy. Treningi padla po polsku, po francusku i po angielsku.">
 <meta property="og:type" content="website">
@@ -539,6 +540,38 @@ html:not(.motion-ok) .offer-preview{ display:none; }
 .to-top{ display:inline-flex; gap:.5rem; color:var(--noir); text-decoration:none; }
 .to-top .arr{ transition:transform .3s var(--ease); }
 .to-top:hover .arr{ transform:translateY(-4px); }
+/* ============ pływający przycisk WhatsApp ============ */
+.wa-float{
+  position:fixed; right:clamp(1rem,3vw,1.6rem); bottom:clamp(1rem,3vw,1.6rem); z-index:150;
+  width:3.5rem; height:3.5rem; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:#25D366; color:#fff;
+  box-shadow:0 10px 28px rgba(8,24,32,.30);
+  transition:transform .3s var(--ease), box-shadow .3s ease;
+}
+.wa-float:hover{ transform:translateY(-3px) scale(1.05); box-shadow:0 16px 38px rgba(8,24,32,.38); }
+.wa-float svg{ width:1.85rem; height:1.85rem; }
+@media (max-width:48rem){ .wa-float{ width:3.2rem; height:3.2rem; } .wa-float svg{ width:1.7rem; height:1.7rem; } }
+
+/* ============ FAQ ============ */
+.faq-list{ max-width:54rem; }
+.faq{ border-top:1px solid rgba(12,30,43,.14); }
+.faq-list .faq:last-child{ border-bottom:1px solid rgba(12,30,43,.14); }
+.faq summary{
+  cursor:pointer; list-style:none; padding:1.5rem 0;
+  display:flex; align-items:baseline; justify-content:space-between; gap:1.5rem;
+  font-family:var(--serif); font-weight:600; font-size:clamp(1.25rem,2.6vw,1.8rem);
+  text-transform:uppercase; letter-spacing:.005em;
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary::after{
+  content:"+"; flex:0 0 auto; color:var(--accent);
+  font-family:var(--sans); font-weight:400; font-size:1.6rem; line-height:1;
+  transition:transform .3s var(--ease);
+}
+.faq[open] summary::after{ content:"\2212"; }
+.faq p{ color:var(--mute-l); max-width:62ch; padding:0 0 1.6rem; font-size:1.02rem; }
+@media (hover:hover){ .faq summary:hover{ color:var(--accent); } }
 </style>
 </head>
 <body>
@@ -862,6 +895,41 @@ html:not(.motion-ok) .offer-preview{ display:none; }
   </section>
 
   <!-- ============ rezerwacja ============ -->
+  <!-- ============ FAQ ============ -->
+  <section class="section section-ivory2" id="faq" aria-labelledby="h-faq">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="h-faq" data-i18n="faq.title">Częste <em>pytania</em></h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq" data-reveal>
+          <summary data-i18n="faq.1.q">Czy potrzebuję własnego sprzętu?</summary>
+          <p data-i18n="faq.1.a">Nie. Na pierwsze treningi dam Ci rakietę i piłki, wystarczą buty sportowe i wygodny strój.</p>
+        </details>
+        <details class="faq" data-reveal>
+          <summary data-i18n="faq.2.q">Gdzie odbywają się treningi?</summary>
+          <p data-i18n="faq.2.a">W klubach w całej Warszawie, po obu stronach Wisły. Umawiamy kort najbliżej Ciebie.</p>
+        </details>
+        <details class="faq" data-reveal>
+          <summary data-i18n="faq.3.q">Ile kosztuje trening?</summary>
+          <p data-i18n="faq.3.a">Cenę ustalam indywidualnie, zależy od formatu, miejsca i częstotliwości. Napisz, podam wycenę.</p>
+        </details>
+        <details class="faq" data-reveal>
+          <summary data-i18n="faq.4.q">Czy nadaję się jako początkujący?</summary>
+          <p data-i18n="faq.4.a">Tak. Mam kurs intro od zera, nie potrzebujesz żadnego doświadczenia. Prowadzę Cię krok po kroku.</p>
+        </details>
+        <details class="faq" data-reveal>
+          <summary data-i18n="faq.5.q">W jakim języku prowadzisz?</summary>
+          <p data-i18n="faq.5.a">Po polsku, francusku i angielsku, wybierasz jak Ci wygodnie.</p>
+        </details>
+        <details class="faq" data-reveal>
+          <summary data-i18n="faq.6.q">Jak umówić pierwszy trening?</summary>
+          <p data-i18n="faq.6.a">Wybierz termin w kalendarzu na tej stronie, napisz na WhatsApp albo wyślij formularz. Odpowiadam zwykle tego samego dnia.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="section section-noir booking" id="rezerwacja" aria-labelledby="h-rezerwacja">
     <div class="booking-bg" aria-hidden="true">
       <img src="Media/court.jpg" alt="" loading="lazy">
@@ -942,6 +1010,10 @@ html:not(.motion-ok) .offer-preview{ display:none; }
   </div>
 </footer>
 
+<a class="wa-float" href="https://wa.me/33782143111?text=Cze%C5%9B%C4%87%20Mateusz%2C%20chc%C4%99%20um%C3%B3wi%C4%87%20trening%20padla%20%F0%9F%8E%BE" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -1003,6 +1075,13 @@ var BOOKING_URL = "https://calendly.com/amarowiczmateusz1/30min"; // Calendly (s
       "why.2.h":"Trzy języki, zero bariery","why.2.p":"Polski, francuski, angielski, trening w twoim języku. W Warszawie pełnej ekspatów to realna różnica.",
       "why.3.h":"Plan szyty pod ciebie","why.3.p":"Najpierw patrzę, jak grasz. Potem układam plan pod twój cel, poziom i styl, i go pilnuję.",
       "gal.title":"Na <em>korcie</em>","gal.1":"sprzęt nie gra sam, ale pomaga","gal.2":"wszystko zaczyna się od piłki","gal.3":"kort, najlepsze biuro w mieście","gal.4":"szkło, siatka, gra","gal.5":"twój pierwszy mecz bliżej niż myślisz",
+      "faq.title":"Częste <em>pytania</em>",
+      "faq.1.q":"Czy potrzebuję własnego sprzętu?","faq.1.a":"Nie. Na pierwsze treningi dam Ci rakietę i piłki, wystarczą buty sportowe i wygodny strój.",
+      "faq.2.q":"Gdzie odbywają się treningi?","faq.2.a":"W klubach w całej Warszawie, po obu stronach Wisły. Umawiamy kort najbliżej Ciebie.",
+      "faq.3.q":"Ile kosztuje trening?","faq.3.a":"Cenę ustalam indywidualnie, zależy od formatu, miejsca i częstotliwości. Napisz, podam wycenę.",
+      "faq.4.q":"Czy nadaję się jako początkujący?","faq.4.a":"Tak. Mam kurs intro od zera, nie potrzebujesz żadnego doświadczenia. Prowadzę Cię krok po kroku.",
+      "faq.5.q":"W jakim języku prowadzisz?","faq.5.a":"Po polsku, francusku i angielsku, wybierasz jak Ci wygodnie.",
+      "faq.6.q":"Jak umówić pierwszy trening?","faq.6.a":"Wybierz termin w kalendarzu na tej stronie, napisz na WhatsApp albo wyślij formularz. Odpowiadam zwykle tego samego dnia.",
       "rev.kicker":"opinie","rev.title":"Co mówią po <em>treningu</em>","rev.note":"[przykładowe opinie, podmienię na prawdziwe]",
       "rev.1.q":"Po dwóch miesiącach z Mateuszem wygrałam pierwszy turniej klubowy. Konkretna praca nad wolejem i pozycją, zero lania wody.”","rev.1.c":"Ola, gra od roku",
       "rev.2.q":"Trening po angielsku, realne sytuacje meczowe, zero ściemy. Moja bandeja wreszcie działa, i rozumiem dlaczego.”","rev.2.c":"Tom, ekspat, Londyn → Warszawa",
@@ -1055,6 +1134,13 @@ var BOOKING_URL = "https://calendly.com/amarowiczmateusz1/30min"; // Calendly (s
       "why.2.h":"Trois langues, aucune barrière","why.2.p":"Polonais, français, anglais, l'entraînement dans ta langue. Dans une Varsovie pleine d'expatriés, ça change tout.",
       "why.3.h":"Un plan sur mesure","why.3.p":"D'abord je regarde comment tu joues. Ensuite je construis un plan selon ton objectif, ton niveau et ton style, et je m'y tiens.",
       "gal.title":"Sur le <em>court</em>","gal.1":"le matériel ne joue pas tout seul, mais il aide","gal.2":"tout commence par la balle","gal.3":"le court, le meilleur bureau de la ville","gal.4":"verre, grille, jeu","gal.5":"ton premier match plus proche que tu crois",
+      "faq.title":"Questions <em>fréquentes</em>",
+      "faq.1.q":"Faut-il mon propre matériel ?","faq.1.a":"Non. Pour les premières séances je te prête raquette et balles ; il te faut juste des chaussures de sport et une tenue confortable.",
+      "faq.2.q":"Où ont lieu les cours ?","faq.2.a":"Dans des clubs partout à Varsovie, des deux côtés de la Vistule. On choisit le court le plus proche de toi.",
+      "faq.3.q":"Combien coûte un cours ?","faq.3.a":"Le tarif est individuel : il dépend du format, du lieu et de la fréquence. Écris-moi pour un devis.",
+      "faq.4.q":"Et si je suis grand débutant ?","faq.4.a":"Parfait. J'ai un cours d'initiation de zéro : aucune expérience requise, je te guide pas à pas.",
+      "faq.5.q":"Dans quelle langue se déroulent les cours ?","faq.5.a":"En polonais, français et anglais : tu choisis ce qui te convient.",
+      "faq.6.q":"Comment réserver un premier cours ?","faq.6.a":"Choisis un créneau dans le calendrier de ce site, écris sur WhatsApp ou via le formulaire. Je réponds en général le jour même.",
       "rev.kicker":"avis","rev.title":"Ce qu'on dit après un <em>cours</em>","rev.note":"[avis d'exemple, à remplacer par de vrais]",
       "rev.1.q":"Après deux mois avec Mateusz, j'ai gagné mon premier tournoi de club. Du travail concret sur la volée et le placement, zéro blabla.”","rev.1.c":"Ola, joue depuis un an",
       "rev.2.q":"Coaching en anglais, de vraies situations de match, zéro blabla. Ma bandeja fonctionne enfin, et je comprends pourquoi.”","rev.2.c":"Tom, expatrié, Londres → Varsovie",
@@ -1107,6 +1193,13 @@ var BOOKING_URL = "https://calendly.com/amarowiczmateusz1/30min"; // Calendly (s
       "why.2.h":"Three languages, no barrier","why.2.p":"Polish, French, English, training in your language. In a Warsaw full of expats, that's a real difference.",
       "why.3.h":"A plan built for you","why.3.p":"First I watch how you play. Then I build a plan around your goal, level and style, and I hold us to it.",
       "gal.title":"On <em>court</em>","gal.1":"gear doesn't play for you, but it helps","gal.2":"it all starts with the ball","gal.3":"the court, the best office in town","gal.4":"glass, mesh, game","gal.5":"your first match is closer than you think",
+      "faq.title":"Common <em>questions</em>",
+      "faq.1.q":"Do I need my own gear?","faq.1.a":"No. For the first sessions I provide the racket and balls; you just need sport shoes and comfortable clothes.",
+      "faq.2.q":"Where do the sessions take place?","faq.2.a":"At clubs across Warsaw, on both sides of the Vistula. We pick the court closest to you.",
+      "faq.3.q":"How much does a session cost?","faq.3.a":"Pricing is individual: it depends on format, location and frequency. Message me for a quote.",
+      "faq.4.q":"What if I'm a total beginner?","faq.4.a":"Perfect. I have an intro course from scratch: no experience needed, I guide you step by step.",
+      "faq.5.q":"What language are the sessions in?","faq.5.a":"Polish, French or English, whichever suits you.",
+      "faq.6.q":"How do I book a first session?","faq.6.a":"Pick a slot in the calendar on this page, message me on WhatsApp, or use the form. I usually reply the same day.",
       "rev.kicker":"reviews","rev.title":"What they say after a <em>session</em>","rev.note":"[sample reviews, to be replaced with real ones]",
       "rev.1.q":"After two months with Mateusz I won my first club tournament. Real work on the volley and positioning, zero fluff.”","rev.1.c":"Ola, playing for a year",
       "rev.2.q":"Coaching in English, real match situations, zero fluff. My bandeja finally works, and I understand why.”","rev.2.c":"Tom, expat, London → Warsaw",
