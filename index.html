@@ -32,16 +32,33 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <style>
 /* ============ tokeny ============ */
 :root{
-  --ivory:   #F3F5F6;  /* czysty, chlodny papier (nie kremowy) */
-  --ivory-2: #E7EBEC;  /* sekcja wtorna: jasny chlodny szary */
-  --noir:    #0C1E2B;  /* atrament: granat-noc, tekst i ciemne bloki */
-  --noir-2:  #0A1822;  /* najciemniejszy (stopka) */
-  --green:   #1D5BD6;  /* kobalt: energetyczny blok statystyk */
-  --brass:   #1D5BD6;  /* kobalt: jedyny akcent (linki, przyciski) */
-  --brass-h: #1746B8;  /* kobalt hover */
-  --brass-d: #1746B8;  /* ciemniejszy kobalt: detale na jasnym */
-  --mute-l:  #56676E;  /* tekst pomocniczy na jasnym (chlodny szary) */
-  --mute-d:  #AFC6D6;  /* tekst pomocniczy na ciemnym / kobalcie */
+  /* ============================================================
+     KOLORY — BAW SIE TUTAJ. Zmieniasz wartosc, reszta strony dostosuje sie sama.
+     Najfajniejsza zabawa = zmien tylko --accent (i --accent-d na ciemniejszy odcien).
+     ============================================================ */
+  --accent:   #1D5BD6;  /* << GLOWNY AKCENT: przyciski, linki, blok statystyk, slowo "padel training" */
+  --accent-d: #1746B8;  /* << ciemniejszy odcien akcentu (najazd myszka / detale) */
+  --paper:    #F3F5F6;  /* jasne tlo strony (zaawansowane - uwazaj na kontrast) */
+  --ink:      #0C1E2B;  /* ciemny kolor: tekst + ciemne sekcje (zaawansowane) */
+
+  /* PRESETY AKCENTU - skopiuj parę wartosci do --accent i --accent-d powyzej:
+       Zielony padel:    #1FAE8B  /  #158A6D
+       Pomarancz sport:  #F0612B  /  #C8481A
+       Fiolet:           #6D4DE0  /  #5538BE
+       Czerwien:         #E1413B  /  #B92E29
+       Cyjan:            #15B5C4  /  #0E8F9B                                    */
+
+  /* --- reszta (zwykle nie ruszamy; same odwoluja sie do powyzszych) --- */
+  --ivory:   var(--paper);
+  --ivory-2: #E7EBEC;
+  --noir:    var(--ink);
+  --noir-2:  #0A1822;
+  --green:   var(--accent);
+  --brass:   var(--accent);
+  --brass-h: var(--accent-d);
+  --brass-d: var(--accent-d);
+  --mute-l:  #56676E;
+  --mute-d:  #AFC6D6;
   --serif: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --sans:  "Barlow", system-ui, sans-serif;
   --mono:  "Space Mono", ui-monospace, monospace;
